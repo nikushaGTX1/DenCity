@@ -1,0 +1,289 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { AuthService } from '../core/auth.service';
+import { SiteService } from '../core/site.service';
+import { GalleryItem, Lang, SiteData, Span } from '../core/site-data';
+import { FieldEditor } from './field-editor';
+
+type Tab = 'texts' | 'photos' | 'contacts' | 'password';
+type Slot = 'hero' | 'storefront' | 'quote';
+
+interface Media {
+  id: string;
+  url: string;
+  fileName: string;
+  size: number;
+}
+
+const API = environment.apiUrl;
+
+@Component({
+  selector: 'app-admin',
+  standalone: true,
+  imports: [FormsModule, FieldEditor],
+  templateUrl: './admin.html',
+  styleUrl: './admin.css',
+})
+export class AdminPage {
+  private readonly http = inject(HttpClient);
+  private readonly site = inject(SiteService);
+  readonly auth = inject(AuthService);
+  readonly url = SiteService.url;
+
+  readonly tabs: { id: Tab; label: string; icon: string }[] = [
+    { id: 'texts', label: 'ტექსტები', icon: 'M4 6h16M4 12h16M4 18h10' },
+    { id: 'photos', label: 'ფოტოები', icon: 'M4 5h16v14H4zM4 15l4-4 5 5 3-3 4 4M15 9h.01' },
+    { id: 'contacts', label: 'კონტაქტი და სოც. ქსელები', icon: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2' },
+    { id: 'password', label: 'პაროლი', icon: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4' },
+  ];
+  readonly spans: { v: Span; label: string }[] = [
+    { v: '', label: 'ჩვეულებრივი' },
+    { v: 'tall', label: 'მაღალი' },
+    { v: 'wide', label: 'ფართო' },
+    { v: 'big', label: 'დიდი' },
+  ];
+  readonly slots: { id: Slot; label: string; hint: string }[] = [
+    { id: 'hero', label: 'მთავარი ფოტო', hint: 'პირველ ეკრანზე, თაღოვან ჩარჩოში (ვერტიკალური ჯობია)' },
+    { id: 'storefront', label: 'შესასვლელის ფოტო', hint: 'კონტაქტის სექციაში (ჰორიზონტალური)' },
+    { id: 'quote', label: 'ციტატის ფონი', hint: 'ბუნდოვანი ფონი ციტატის უკან' },
+  ];
+
+  // ---------- state ----------
+  readonly tab = signal<Tab>('texts');
+  readonly lang = signal<Lang>('ka');
+  readonly draft = signal<SiteData | null>(null);
+  readonly media = signal<Media[]>([]);
+  readonly busy = signal(false);
+  readonly uploading = signal(0);
+  readonly toast = signal<{ ok: boolean; text: string } | null>(null);
+  readonly picker = signal<Slot | 'gallery' | null>(null);
+  readonly menuOpen = signal(false);
+
+  readonly content = computed(() => {
+    const d = this.draft();
+    return d ? (d.content[this.lang()] as unknown as Record<string, unknown>) : null;
+  });
+
+  // login form
+  password = '';
+  readonly loginError = signal('');
+  // password form
+  pw = { current: '', next: '', confirm: '' };
+
+  constructor() {
+    if (this.auth.token()) this.init();
+  }
+
+  async login(): Promise<void> {
+    if (!this.password) return;
+    this.busy.set(true);
+    this.loginError.set('');
+    try {
+      await firstValueFrom(this.auth.login(this.password));
+      this.password = '';
+      await this.init();
+    } catch (e) {
+      const s = (e as HttpErrorResponse).status;
+      this.loginError.set(
+        s === 401 ? 'პაროლი არასწორია' : s === 429 ? 'ძალიან ბევრი მცდელობა — სცადეთ 1 წუთში' : 'სერვერთან კავშირი ვერ დამყარდა',
+      );
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  logout(): void {
+    this.auth.logout();
+    this.draft.set(null);
+  }
+
+  private async init(): Promise<void> {
+    const data = await this.site.load();
+    this.draft.set(structuredClone(data));
+    await this.loadMedia();
+  }
+
+  private async loadMedia(): Promise<void> {
+    try {
+      this.media.set(await firstValueFrom(this.http.get<Media[]>(`${API}/api/admin/media`)));
+    } catch (e) {
+      this.fail(e);
+    }
+  }
+
+  // ---------- saving ----------
+  async save(keys: (keyof SiteData)[]): Promise<void> {
+    const d = this.draft();
+    if (!d) return;
+    this.busy.set(true);
+    try {
+      for (const k of keys) {
+        await firstValueFrom(this.http.put(`${API}/api/admin/site/${k}`, d[k]));
+      }
+      this.site.data.set(structuredClone(d));
+      this.notify(true, 'შენახულია ✓');
+    } catch (e) {
+      this.fail(e);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async resetTexts(): Promise<void> {
+    if (!confirm('ტექსტები დაუბრუნდეს საწყის ვერსიას? შეუნახავი ცვლილებები დაიკარგება.')) return;
+    const { DEFAULTS } = await import('../core/site-data');
+    const d = this.draft()!;
+    d.content[this.lang()] = structuredClone(DEFAULTS.content[this.lang()]);
+    this.draft.set({ ...d });
+  }
+
+  async changePassword(): Promise<void> {
+    if (this.pw.next.length < 8) return this.notify(false, 'ახალი პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს');
+    if (this.pw.next !== this.pw.confirm) return this.notify(false, 'პაროლები არ ემთხვევა');
+    this.busy.set(true);
+    try {
+      await firstValueFrom(
+        this.http.post(`${API}/api/admin/password`, { current: this.pw.current, next: this.pw.next }),
+      );
+      this.pw = { current: '', next: '', confirm: '' };
+      this.notify(true, 'პაროლი შეიცვალა ✓');
+    } catch (e) {
+      this.fail(e);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  // ---------- photos ----------
+  async onFiles(ev: Event, target: Slot | 'gallery' | 'library'): Promise<void> {
+    const inputEl = ev.target as HTMLInputElement;
+    const files = Array.from(inputEl.files ?? []);
+    inputEl.value = '';
+    for (const f of files) {
+      const m = await this.upload(f);
+      if (!m) continue;
+      if (target === 'gallery') this.addToGallery(m.url);
+      else if (target !== 'library') this.setSlot(target, m.url);
+    }
+    if (files.length && target !== 'library') this.notify(true, 'ატვირთულია — არ დაგავიწყდეთ „შენახვა“');
+  }
+
+  private async upload(file: File): Promise<Media | null> {
+    this.uploading.update((n) => n + 1);
+    try {
+      const blob = await this.shrink(file);
+      const fd = new FormData();
+      fd.append('file', blob, file.name.replace(/\.\w+$/, '') + '.jpg');
+      const m = await firstValueFrom(this.http.post<Media>(`${API}/api/admin/media`, fd));
+      this.media.update((list) => [m, ...list]);
+      return m;
+    } catch (e) {
+      this.fail(e);
+      return null;
+    } finally {
+      this.uploading.update((n) => n - 1);
+    }
+  }
+
+  /** Phone photos are often 4–8 MB; scale to ≤2000px JPEG so pages stay fast. */
+  private async shrink(file: File): Promise<Blob> {
+    if (file.type === 'image/gif') return file;
+    const bmp = await createImageBitmap(file).catch(() => null);
+    if (!bmp) return file;
+    const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    bmp.close();
+    return new Promise((res) => canvas.toBlob((b) => res(b ?? file), 'image/jpeg', 0.85));
+  }
+
+  setSlot(slot: Slot, src: string): void {
+    const d = this.draft()!;
+    d.images = { ...d.images, [slot]: src };
+    this.draft.set({ ...d });
+  }
+
+  addToGallery(src: string): void {
+    const d = this.draft()!;
+    d.gallery = [...d.gallery, { src, span: '' }];
+    this.draft.set({ ...d });
+  }
+
+  pick(src: string): void {
+    const p = this.picker();
+    if (p === 'gallery') this.addToGallery(src);
+    else if (p) this.setSlot(p, src);
+    this.picker.set(null);
+  }
+
+  moveItem(i: number, dir: number): void {
+    const d = this.draft()!;
+    const g = [...d.gallery];
+    const j = i + dir;
+    if (j < 0 || j >= g.length) return;
+    [g[i], g[j]] = [g[j], g[i]];
+    d.gallery = g;
+    this.draft.set({ ...d });
+  }
+
+  removeItem(i: number): void {
+    const d = this.draft()!;
+    d.gallery = d.gallery.filter((_, k) => k !== i);
+    this.draft.set({ ...d });
+  }
+
+  setSpan(item: GalleryItem, span: Span): void {
+    item.span = span;
+    this.draft.set({ ...this.draft()! });
+  }
+
+  /** Every image the draft (and so the site, once saved) still points at. */
+  readonly usedSrc = computed(() => {
+    const d = this.draft();
+    return new Set(d ? [...d.gallery.map((g) => g.src), ...Object.values(d.images)] : []);
+  });
+
+  /** Library = uploaded media plus the bundled photos that ship with the site. */
+  readonly library = computed(() => {
+    const bundled = [
+      'reception-wide', 'reception', 'waiting', 'cabinet-1', 'cabinet-2', 'cabinet-3',
+      'hallway', 'corridor', 'doors', 'exterior',
+    ].map((n) => ({ id: n, url: `images/${n}.jpg`, fileName: n, size: 0, bundled: true }));
+    return [...this.media().map((m) => ({ ...m, bundled: false })), ...bundled];
+  });
+
+  async deleteMedia(m: Media): Promise<void> {
+    if (this.usedSrc().has(m.url)) {
+      return this.notify(false, 'ეს ფოტო საიტზე გამოიყენება — ჯერ ამოიღეთ გალერეიდან ან ჩაანაცვლეთ');
+    }
+    if (!confirm('წავშალოთ ფოტო სამუდამოდ?')) return;
+    try {
+      await firstValueFrom(this.http.delete(`${API}/api/admin/media/${m.id}`));
+      this.media.update((list) => list.filter((x) => x.id !== m.id));
+    } catch (e) {
+      this.fail(e);
+    }
+  }
+
+  // ---------- helpers ----------
+  private notify(ok: boolean, text: string): void {
+    this.toast.set({ ok, text });
+    setTimeout(() => this.toast.set(null), 3500);
+  }
+
+  private fail(e: unknown): void {
+    const err = e as HttpErrorResponse;
+    if (err.status === 401) {
+      this.logout();
+      this.loginError.set('სესია ამოიწურა — შედით თავიდან');
+      return;
+    }
+    const detail = (err.error as { detail?: string; title?: string } | null)?.detail ?? (err.error as { title?: string })?.title;
+    this.notify(false, detail ? `შეცდომა: ${detail}` : 'შეცდომა — სცადეთ თავიდან');
+  }
+}

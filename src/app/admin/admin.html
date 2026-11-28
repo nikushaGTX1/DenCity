@@ -1,0 +1,260 @@
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="agold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBEBB5" />
+      <stop offset=".45" stop-color="#E2B95E" />
+      <stop offset="1" stop-color="#A97A2C" />
+    </linearGradient>
+  </defs>
+</svg>
+
+@if (!auth.token()) {
+  <!-- ================= LOGIN ================= -->
+  <div class="login">
+    <form class="login-card" (ngSubmit)="login()">
+      <svg class="login-mark" viewBox="0 0 100 112" fill="none">
+        <g stroke="url(#agold)" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="5.5" d="M27 104C20 80 8 54 9 33 10 15 23 8 36 10c10 2 16 10 24 12 8 2 15-1 20-6" />
+          <path stroke-width="5.5" d="M50 18c8-9 22-12 32-9 10 3 13 13 11 27-3 22-12 48-19 68" />
+          <path stroke-width="4" d="M77 26v11M71.5 31.5h11" />
+        </g>
+      </svg>
+      <h1>DenCity</h1>
+      <p>ადმინისტრატორის პანელი</p>
+      <label class="f">
+        <span>პაროლი</span>
+        <input type="password" name="password" [(ngModel)]="password" autocomplete="current-password" autofocus />
+      </label>
+      @if (loginError()) {
+        <div class="err">{{ loginError() }}</div>
+      }
+      <button class="btn-gold" type="submit" [disabled]="busy() || !password">
+        {{ busy() ? 'მიმდინარეობს…' : 'შესვლა' }}
+      </button>
+      <a href="/" class="back">← საიტზე დაბრუნება</a>
+    </form>
+  </div>
+} @else {
+  <!-- ================= DASHBOARD ================= -->
+  <div class="shell">
+    <aside class="side" [class.open]="menuOpen()">
+      <div class="side-brand">
+        <svg viewBox="0 0 100 112" fill="none">
+          <g stroke="url(#agold)" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="6" d="M27 104C20 80 8 54 9 33 10 15 23 8 36 10c10 2 16 10 24 12 8 2 15-1 20-6" />
+            <path stroke-width="6" d="M50 18c8-9 22-12 32-9 10 3 13 13 11 27-3 22-12 48-19 68" />
+            <path stroke-width="4.5" d="M77 26v11M71.5 31.5h11" />
+          </g>
+        </svg>
+        <div><b>DenCity</b><small>ადმინ პანელი</small></div>
+      </div>
+      <nav>
+        @for (t of tabs; track t.id) {
+          <button type="button" [class.on]="tab() === t.id" (click)="tab.set(t.id); menuOpen.set(false)">
+            <svg viewBox="0 0 24 24"><path [attr.d]="t.icon" /></svg>{{ t.label }}
+          </button>
+        }
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" class="link">
+          <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg>საიტის ნახვა
+        </a>
+        <button type="button" class="link" (click)="logout()">
+          <svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" /></svg>გასვლა
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <button type="button" class="burger" (click)="menuOpen.set(!menuOpen())" aria-label="მენიუ">☰</button>
+        <h2>{{ tabs[tabs.findIndex(x => x.id === tab())].label }}</h2>
+        @if (uploading()) {
+          <span class="pill">იტვირთება {{ uploading() }}…</span>
+        }
+      </header>
+
+      @if (!draft()) {
+        <div class="loading">იტვირთება…</div>
+      } @else {
+        @let d = draft()!;
+
+        <!-- ---------- TEXTS ---------- -->
+        @if (tab() === 'texts') {
+          <div class="bar">
+            <div class="seg">
+              <button type="button" [class.on]="lang() === 'ka'" (click)="lang.set('ka')">ქართული</button>
+              <button type="button" [class.on]="lang() === 'en'" (click)="lang.set('en')">English</button>
+            </div>
+            <div class="bar-actions">
+              <button type="button" class="btn-ghost" (click)="resetTexts()">საწყისი ტექსტები</button>
+              <button type="button" class="btn-gold" [disabled]="busy()" (click)="save(['content'])">შენახვა</button>
+            </div>
+          </div>
+          <p class="hint">დააჭირეთ სექციას გასახსნელად. ცვლილებები საიტზე გამოჩნდება „შენახვის“ შემდეგ.</p>
+          @if (content(); as c) {
+            @for (l of [lang()]; track l) {
+              <div class="editor"><app-field-editor [obj]="c" /></div>
+            }
+          }
+        }
+
+        <!-- ---------- PHOTOS ---------- -->
+        @if (tab() === 'photos') {
+          <div class="bar">
+            <p class="hint m0">ატვირთეთ, გადაალაგეთ ან ამოიღეთ ფოტოები, შემდეგ დააჭირეთ „შენახვას“.</p>
+            <button type="button" class="btn-gold" [disabled]="busy() || uploading() > 0" (click)="save(['images', 'gallery'])">
+              შენახვა
+            </button>
+          </div>
+
+          <h3 class="sec">ძირითადი ფოტოები</h3>
+          <div class="slots">
+            @for (s of slots; track s.id) {
+              <div class="slot">
+                <div class="thumb"><img [src]="url(d.images[s.id])" [alt]="s.label" /></div>
+                <b>{{ s.label }}</b>
+                <small>{{ s.hint }}</small>
+                <div class="row">
+                  <label class="btn-ghost sm">
+                    ატვირთვა
+                    <input type="file" accept="image/*" hidden (change)="onFiles($event, s.id)" />
+                  </label>
+                  <button type="button" class="btn-ghost sm" (click)="picker.set(s.id)">ბიბლიოთეკიდან</button>
+                </div>
+              </div>
+            }
+          </div>
+
+          <h3 class="sec">
+            გალერეა <span class="count">{{ d.gallery.length }}</span>
+          </h3>
+          <div class="gal">
+            @for (g of d.gallery; track $index; let i = $index, first = $first, last = $last) {
+              <div class="gal-item">
+                <div class="thumb"><img [src]="url(g.src)" alt="" loading="lazy" /></div>
+                <select [ngModel]="g.span" (ngModelChange)="setSpan(g, $event)" title="ზომა">
+                  @for (sp of spans; track sp.v) {
+                    <option [value]="sp.v">{{ sp.label }}</option>
+                  }
+                </select>
+                <div class="row">
+                  <button type="button" class="icon-btn" [disabled]="first" (click)="moveItem(i, -1)" title="წინ">←</button>
+                  <button type="button" class="icon-btn" [disabled]="last" (click)="moveItem(i, 1)" title="უკან">→</button>
+                  <button type="button" class="icon-btn danger" (click)="removeItem(i)" title="ამოღება">✕</button>
+                </div>
+              </div>
+            }
+            <div class="gal-add">
+              <label>
+                <span>+</span>
+                ფოტოს ატვირთვა
+                <input type="file" accept="image/*" multiple hidden (change)="onFiles($event, 'gallery')" />
+              </label>
+              <button type="button" (click)="picker.set('gallery')">ბიბლიოთეკიდან</button>
+            </div>
+          </div>
+          <p class="hint">ზომა: „მაღალი“ — 2 რიგი, „ფართო“ — 2 სვეტი, „დიდი“ — 2×2. ცარიელი ადგილები რომ არ დარჩეს, ზომები ისე შეარჩიეთ, რომ ბადე სრულად შეივსოს.</p>
+
+          <h3 class="sec">ატვირთული ფოტოები <span class="count">{{ media().length }}</span></h3>
+          <div class="lib">
+            @for (m of media(); track m.id) {
+              <div class="lib-item" [class.used]="usedSrc().has(m.url)">
+                <img [src]="url(m.url)" alt="" loading="lazy" />
+                @if (usedSrc().has(m.url)) {
+                  <span class="tag">საიტზეა</span>
+                } @else {
+                  <button type="button" class="icon-btn danger" (click)="deleteMedia(m)" title="წაშლა">✕</button>
+                }
+              </div>
+            } @empty {
+              <p class="hint">ჯერ არაფერი ატვირთულა.</p>
+            }
+          </div>
+        }
+
+        <!-- ---------- CONTACTS ---------- -->
+        @if (tab() === 'contacts') {
+          <div class="bar">
+            <p class="hint m0">ცარიელი ველი = ღილაკი/ბმული საიტზე არ გამოჩნდება.</p>
+            <button type="button" class="btn-gold" [disabled]="busy()" (click)="save(['settings'])">შენახვა</button>
+          </div>
+          <div class="editor form-grid">
+            <label class="f">
+              <span>ტელეფონი (საიტზე ასე გამოჩნდება)</span>
+              <input [(ngModel)]="d.settings.phone" placeholder="555 22 52 72" />
+            </label>
+            <label class="f">
+              <span>WhatsApp ნომერი (ქვეყნის კოდით)</span>
+              <input [(ngModel)]="d.settings.whatsapp" placeholder="995555225272" />
+            </label>
+            <label class="f">
+              <span>Viber ნომერი (ქვეყნის კოდით)</span>
+              <input [(ngModel)]="d.settings.viber" placeholder="995555225272" />
+            </label>
+            <label class="f">
+              <span>Instagram ბმული</span>
+              <input [(ngModel)]="d.settings.instagram" placeholder="https://instagram.com/dencity" />
+            </label>
+            <label class="f">
+              <span>Facebook ბმული</span>
+              <input [(ngModel)]="d.settings.facebook" placeholder="https://facebook.com/dencity" />
+            </label>
+            <label class="f">
+              <span>TikTok ბმული</span>
+              <input [(ngModel)]="d.settings.tiktok" placeholder="https://tiktok.com/@dencity" />
+            </label>
+            <label class="f full">
+              <span>Google Maps რუკა (embed ბმული)</span>
+              <input [(ngModel)]="d.settings.mapEmbed" placeholder="https://www.google.com/maps/embed?pb=..." />
+              <small>Google Maps → „გაზიარება“ → „რუკის ჩასმა“ → დააკოპირეთ მხოლოდ src="…" ბრჭყალებს შიგნით.</small>
+            </label>
+          </div>
+          <p class="hint">სამუშაო საათები და მისამართი იცვლება „ტექსტები → კონტაქტი“ განყოფილებაში.</p>
+        }
+
+        <!-- ---------- PASSWORD ---------- -->
+        @if (tab() === 'password') {
+          <form class="editor narrow" (ngSubmit)="changePassword()">
+            <label class="f">
+              <span>ამჟამინდელი პაროლი</span>
+              <input type="password" name="cur" [(ngModel)]="pw.current" autocomplete="current-password" />
+            </label>
+            <label class="f">
+              <span>ახალი პაროლი (მინ. 8 სიმბოლო)</span>
+              <input type="password" name="next" [(ngModel)]="pw.next" autocomplete="new-password" />
+            </label>
+            <label class="f">
+              <span>გაიმეორეთ ახალი პაროლი</span>
+              <input type="password" name="confirm" [(ngModel)]="pw.confirm" autocomplete="new-password" />
+            </label>
+            <button class="btn-gold" type="submit" [disabled]="busy()">პაროლის შეცვლა</button>
+          </form>
+        }
+      }
+    </main>
+  </div>
+
+  <!-- ---------- library picker ---------- -->
+  @if (picker()) {
+    <div class="modal" (click)="picker.set(null)">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-head">
+          <b>აირჩიეთ ფოტო</b>
+          <button type="button" class="icon-btn" (click)="picker.set(null)">✕</button>
+        </div>
+        <div class="lib pick">
+          @for (m of library(); track m.url) {
+            <button type="button" class="lib-item" (click)="pick(m.url)">
+              <img [src]="url(m.url)" alt="" loading="lazy" />
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+}
+
+@if (toast(); as t) {
+  <div class="toast" [class.bad]="!t.ok">{{ t.text }}</div>
+}

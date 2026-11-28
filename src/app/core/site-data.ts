@@ -1,0 +1,260 @@
+export type Lang = 'ka' | 'en';
+export type Span = '' | 'tall' | 'wide' | 'big';
+
+export interface IconCard {
+  icon: string;
+  title: string;
+  text: string;
+}
+
+export interface Content {
+  nav: { services: string; clinic: string; why: string; contact: string; book: string };
+  hero: {
+    eyebrow: string;
+    title1: string;
+    title2: string;
+    text: string;
+    cta: string;
+    call: string;
+    badges: string[];
+    card: string;
+  };
+  services: { eyebrow: string; title: string; text: string; items: IconCard[] };
+  clinic: { eyebrow: string; title: string; text: string };
+  quote: string;
+  why: { eyebrow: string; title: string; items: IconCard[]; steps: string[] };
+  contact: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    whatsapp: string;
+    viber: string;
+    call: string;
+    message: string;
+    phone: string;
+    hours: string;
+    hoursValue: string;
+    address: string;
+    addressValue: string;
+    follow: string;
+  };
+  footer: { tagline: string; rights: string };
+}
+
+export interface Settings {
+  phone: string;
+  whatsapp: string;
+  viber: string;
+  instagram: string;
+  facebook: string;
+  tiktok: string;
+  mapEmbed: string;
+}
+
+export interface SiteImages {
+  hero: string;
+  storefront: string;
+  quote: string;
+}
+
+export interface GalleryItem {
+  src: string;
+  span: Span;
+}
+
+export interface SiteData {
+  content: Record<Lang, Content>;
+  settings: Settings;
+  images: SiteImages;
+  gallery: GalleryItem[];
+}
+
+/** Stroke-only line icons on a 24x24 grid, picked by key in the admin panel. */
+export const ICONS: Record<string, string> = {
+  tooth:
+    'M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 2 8 .6 2.5 1 5.5 2.5 5.5S9.5 17 12 17s3 4 4.5 4 1.9-3 2.5-5.5c.8-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z',
+  canal: 'M12 3v18M8 7c0 4 1.5 9 4 14M16 7c0 4-1.5 9-4 14M6 3h12',
+  implant: 'M8 3h8l-1 5H9L8 3ZM9 10h6M9.5 13h5M10 16h4M11 19h2',
+  crown: 'M4 18h16M5 18 3.5 8l5 3.5L12 5l3.5 6.5 5-3.5L19 18',
+  braces: 'M3 9h18M3 15h18M6 6v12M12 6v12M18 6v12',
+  sparkle:
+    'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z',
+  clean: 'M4 20 14 10M14 10l3-6 3 3-6 3ZM5 13l1-2M8 16l-2 1',
+  child: 'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 22v-5a6 6 0 0 1 12 0v5M9 14l3 3 3-3',
+  doctor: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0M12 15v4M10 17h4',
+  device: 'M4 5h16v10H4zM8 20h8M12 15v5',
+  shield: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3ZM9 12l2 2 4-4',
+  heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z',
+  xray: 'M4 4h16v16H4zM12 7v10M9 9h6M9 12h6M9 15h6',
+  smile: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z',
+  clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2',
+};
+
+const card = (icon: string, title: string, text: string): IconCard => ({ icon, title, text });
+
+export const DEFAULTS: SiteData = {
+  content: {
+    ka: {
+      nav: { services: 'სერვისები', clinic: 'კლინიკა', why: 'რატომ ჩვენ', contact: 'კონტაქტი', book: 'ჩაწერა' },
+      hero: {
+        eyebrow: 'სტომატოლოგიური კლინიკა',
+        title1: 'თქვენი ღიმილი —',
+        title2: 'ჩვენი ხელოვნება',
+        text: 'თანამედროვე აღჭურვილობა, გამოცდილი ექიმები და კომფორტული გარემო — ყველაფერი ერთ სივრცეში, თქვენი ჯანსაღი და ლამაზი ღიმილისთვის.',
+        cta: 'ვიზიტის დაჯავშნა',
+        call: 'დაგვირეკეთ',
+        badges: ['უმტკივნეულო მკურნალობა', 'სრული სტერილიზაცია', 'თანამედროვე ტექნოლოგიები'],
+        card: 'ჩაწერა ტელეფონით',
+      },
+      services: {
+        eyebrow: 'რას გთავაზობთ',
+        title: 'ჩვენი სერვისები',
+        text: 'სრული სტომატოლოგიური მომსახურება ერთ კლინიკაში — პროფილაქტიკიდან ესთეტიკამდე.',
+        items: [
+          card('tooth', 'თერაპია', 'კარიესის მკურნალობა და ესთეტიკური ბჟენი თანამედროვე მასალებით.'),
+          card('canal', 'ენდოდონტია', 'არხების მკურნალობა მაღალი სიზუსტით და მინიმალური დისკომფორტით.'),
+          card('implant', 'იმპლანტაცია', 'დაკარგული კბილის სანდო აღდგენა ხარისხიანი იმპლანტებით.'),
+          card('crown', 'ორთოპედია', 'გვირგვინები, ვინირები და პროთეზირება ბუნებრივი შედეგით.'),
+          card('braces', 'ორთოდონტია', 'თანკბილვის კორექცია ბრეკეტებითა და ელაინერებით.'),
+          card('sparkle', 'გათეთრება', 'პროფესიული გათეთრება და ღიმილის ესთეტიკური დიზაინი.'),
+          card('clean', 'პროფესიული წმენდა', 'ნადებისა და ქვის მოცილება, პოლირება და პროფილაქტიკა.'),
+          card('child', 'ბავშვთა სტომატოლოგია', 'მზრუნველი და მშვიდი მიდგომა პატარა პაციენტებისთვის.'),
+        ],
+      },
+      clinic: {
+        eyebrow: 'ინტერიერი',
+        title: 'ჩვენი კლინიკა',
+        text: 'სივრცე, სადაც სისუფთავე, სიმშვიდე და ელეგანტურობა ერთმანეთს ხვდება.',
+      },
+      quote: 'ღიმილი ყველაზე ლამაზი სამკაულია, რომელსაც ყოველდღე ატარებთ.',
+      why: {
+        eyebrow: 'უპირატესობები',
+        title: 'რატომ DenCity?',
+        items: [
+          card('doctor', 'გამოცდილი ექიმები', 'სპეციალისტები, რომლებიც მუდმივად იხვეწებიან და ზრუნავენ თითოეულ პაციენტზე.'),
+          card('device', 'თანამედროვე აპარატურა', 'უახლესი დანადგარები ზუსტი დიაგნოსტიკისა და მკურნალობისთვის.'),
+          card('shield', 'უსაფრთხოება', 'ინსტრუმენტების სრული სტერილიზაცია საერთაშორისო სტანდარტებით.'),
+          card('heart', 'კომფორტი', 'მყუდრო გარემო და ინდივიდუალური მიდგომა პირველივე ვიზიტიდან.'),
+        ],
+        steps: ['კონსულტაცია', 'დიაგნოსტიკა', 'მკურნალობის გეგმა', 'ლამაზი ღიმილი'],
+      },
+      contact: {
+        eyebrow: 'დაგვიკავშირდით',
+        title: 'ჩაეწერეთ ვიზიტზე',
+        text: 'მოგვწერეთ WhatsApp-ში ან Viber-ში, ან დაგვირეკეთ — ადმინისტრატორი შეგირჩევთ თქვენთვის მოსახერხებელ დროს.',
+        whatsapp: 'მოგვწერეთ WhatsApp-ში',
+        viber: 'მოგვწერეთ Viber-ში',
+        call: 'დაგვირეკეთ',
+        message: 'გამარჯობა! მსურს ვიზიტზე ჩაწერა.',
+        phone: 'ტელეფონი',
+        hours: 'სამუშაო საათები',
+        hoursValue: 'ორშ – შაბ: 10:00 – 19:00',
+        address: 'მისამართი',
+        addressValue: 'თბილისი, საქართველო',
+        follow: 'გამოგვყევით',
+      },
+      footer: { tagline: 'სტომატოლოგიური კლინიკა', rights: 'ყველა უფლება დაცულია.' },
+    },
+    en: {
+      nav: { services: 'Services', clinic: 'Clinic', why: 'Why us', contact: 'Contact', book: 'Book' },
+      hero: {
+        eyebrow: 'Dental Clinic',
+        title1: 'Your smile —',
+        title2: 'our craft',
+        text: 'Modern equipment, experienced doctors and a calm, comfortable space — everything in one place for a healthy, beautiful smile.',
+        cta: 'Book a visit',
+        call: 'Call us',
+        badges: ['Pain-free treatment', 'Full sterilization', 'Modern technology'],
+        card: 'Book by phone',
+      },
+      services: {
+        eyebrow: 'What we offer',
+        title: 'Our services',
+        text: 'Complete dental care under one roof — from prevention to aesthetics.',
+        items: [
+          card('tooth', 'Therapy', 'Cavity treatment and aesthetic fillings with modern materials.'),
+          card('canal', 'Endodontics', 'Precise root canal treatment with minimal discomfort.'),
+          card('implant', 'Implants', 'Reliable tooth replacement with high-quality implants.'),
+          card('crown', 'Prosthodontics', 'Crowns, veneers and dentures with natural-looking results.'),
+          card('braces', 'Orthodontics', 'Bite correction with braces and clear aligners.'),
+          card('sparkle', 'Whitening', 'Professional whitening and aesthetic smile design.'),
+          card('clean', 'Hygiene', 'Plaque and tartar removal, polishing and prevention.'),
+          card('child', 'Pediatric care', 'A gentle, caring approach for our youngest patients.'),
+        ],
+      },
+      clinic: { eyebrow: 'Interior', title: 'Our clinic', text: 'A space where cleanliness, calm and elegance meet.' },
+      quote: 'A smile is the most beautiful jewel you wear every day.',
+      why: {
+        eyebrow: 'Advantages',
+        title: 'Why DenCity?',
+        items: [
+          card('doctor', 'Experienced doctors', 'Specialists who keep learning and care about every patient.'),
+          card('device', 'Modern equipment', 'The latest units for accurate diagnostics and treatment.'),
+          card('shield', 'Safety', 'Full instrument sterilization to international standards.'),
+          card('heart', 'Comfort', 'A cozy atmosphere and a personal approach from the first visit.'),
+        ],
+        steps: ['Consultation', 'Diagnostics', 'Treatment plan', 'Beautiful smile'],
+      },
+      contact: {
+        eyebrow: 'Get in touch',
+        title: 'Book an appointment',
+        text: 'Message us on WhatsApp or Viber, or give us a call — our administrator will find a time that suits you.',
+        whatsapp: 'Message on WhatsApp',
+        viber: 'Message on Viber',
+        call: 'Call us',
+        message: 'Hello! I would like to book a visit.',
+        phone: 'Phone',
+        hours: 'Working hours',
+        hoursValue: 'Mon – Sat: 10:00 – 19:00',
+        address: 'Address',
+        addressValue: 'Tbilisi, Georgia',
+        follow: 'Follow us',
+      },
+      footer: { tagline: 'Dental Clinic', rights: 'All rights reserved.' },
+    },
+  },
+  settings: {
+    phone: '555 22 52 72',
+    whatsapp: '995555225272',
+    viber: '995555225272',
+    instagram: '',
+    facebook: '',
+    tiktok: '',
+    mapEmbed: '',
+  },
+  images: {
+    hero: 'images/reception.jpg',
+    storefront: 'images/exterior.jpg',
+    quote: 'images/hallway.jpg',
+  },
+  gallery: [
+    { src: 'images/reception-wide.jpg', span: 'big' },
+    { src: 'images/cabinet-3.jpg', span: 'tall' },
+    { src: 'images/waiting.jpg', span: 'tall' },
+    { src: 'images/cabinet-1.jpg', span: 'tall' },
+    { src: 'images/cabinet-2.jpg', span: '' },
+    { src: 'images/hallway.jpg', span: '' },
+    { src: 'images/corridor.jpg', span: 'tall' },
+    { src: 'images/reception.jpg', span: '' },
+    { src: 'images/doors.jpg', span: '' },
+  ],
+};
+
+/**
+ * Overlay saved data onto defaults so a missing key (e.g. a field added in a later
+ * release) falls back to the default instead of rendering blank. Arrays replace whole.
+ */
+export function mergeDeep<T>(base: T, over: unknown): T {
+  if (over === undefined || over === null) return base;
+  if (Array.isArray(base)) return (Array.isArray(over) ? over : base) as T;
+  if (typeof base === 'object' && base !== null) {
+    if (typeof over !== 'object' || Array.isArray(over)) return base;
+    const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+    for (const [k, v] of Object.entries(over as Record<string, unknown>)) {
+      out[k] = k in out ? mergeDeep(out[k], v) : v;
+    }
+    return out as T;
+  }
+  return (typeof over === typeof base ? over : base) as T;
+}

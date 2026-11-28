@@ -1,0 +1,4 @@
+export const environment = {
+  /** Base URL of the deployed DenCity API (no trailing slash). Change after deploying the API. */
+  apiUrl: 'https://dencity-api.onrender.com',
+};

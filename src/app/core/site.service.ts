@@ -1,0 +1,47 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { DEFAULTS, GalleryItem, SiteData, mergeDeep } from './site-data';
+
+@Injectable({ providedIn: 'root' })
+export class SiteService {
+  private readonly http = inject(HttpClient);
+
+  /** Starts with bundled defaults so the page renders instantly, even while the API wakes up. */
+  readonly data = signal<SiteData>(DEFAULTS);
+  readonly loaded = signal(false);
+
+  readonly settings = computed(() => this.data().settings);
+  readonly images = computed(() => this.data().images);
+  readonly gallery = computed(() => this.data().gallery);
+
+  load(): Promise<SiteData> {
+    return new Promise((resolve) => {
+      this.http.get<Partial<SiteData>>(`${environment.apiUrl}/api/site`).subscribe({
+        next: (remote) => {
+          const merged: SiteData = {
+            content: {
+              ka: mergeDeep(DEFAULTS.content.ka, remote.content?.ka),
+              en: mergeDeep(DEFAULTS.content.en, remote.content?.en),
+            },
+            settings: mergeDeep(DEFAULTS.settings, remote.settings),
+            images: mergeDeep(DEFAULTS.images, remote.images),
+            gallery: Array.isArray(remote.gallery) ? (remote.gallery as GalleryItem[]) : DEFAULTS.gallery,
+          };
+          this.data.set(merged);
+          this.loaded.set(true);
+          resolve(merged);
+        },
+        error: () => {
+          this.loaded.set(true);
+          resolve(this.data());
+        },
+      });
+    });
+  }
+
+  /** Uploaded media is stored as "/api/media/<id>"; bundled images as "images/x.jpg". */
+  static url(src: string): string {
+    return src?.startsWith('/api/') ? environment.apiUrl + src : src;
+  }
+}

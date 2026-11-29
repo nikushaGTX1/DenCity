@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from '../core/auth.service';
 import { SiteService } from '../core/site.service';
+import { SeoService } from '../core/seo.service';
 import { GalleryItem, Lang, SiteData, Span } from '../core/site-data';
 import { FieldEditor } from './field-editor';
 
@@ -74,6 +75,7 @@ export class AdminPage {
   pw = { current: '', next: '', confirm: '' };
 
   constructor() {
+    inject(SeoService).noindex();
     if (this.auth.token()) this.init();
   }
 

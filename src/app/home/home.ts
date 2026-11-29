@@ -11,6 +11,8 @@ import {
 import { NgTemplateOutlet } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SiteService } from '../core/site.service';
+import { SeoService } from '../core/seo.service';
+import { TrackingService } from '../core/tracking.service';
 import { ICONS, LANGS, Lang, RTL_LANGS } from '../core/site-data';
 
 @Component({
@@ -24,6 +26,8 @@ export class HomePage implements AfterViewInit, OnDestroy {
   private readonly sanitizer = inject(DomSanitizer);
   private observer?: IntersectionObserver;
   readonly site = inject(SiteService);
+  private readonly seo = inject(SeoService);
+  private readonly tracking = inject(TrackingService);
 
   readonly year = new Date().getFullYear();
   readonly icons = ICONS;
@@ -35,9 +39,8 @@ export class HomePage implements AfterViewInit, OnDestroy {
     { id: 'ru', label: 'RU' },
     { id: 'he', label: 'HE' },
   ];
-  readonly lang = signal<Lang>(
-    LANGS.includes(localStorage.getItem('dencity_lang') as Lang) ? (localStorage.getItem('dencity_lang') as Lang) : 'ka',
-  );
+  /** ?lang=xx (used by search engines and ads) wins over the visitor's saved choice. */
+  readonly lang = signal<Lang>(HomePage.initialLang());
   readonly t = computed(() => this.site.data().content[this.lang()]);
   readonly s = this.site.settings;
   readonly images = this.site.images;
@@ -67,7 +70,12 @@ export class HomePage implements AfterViewInit, OnDestroy {
 
   constructor() {
     this.applyDir(this.lang());
-    this.site.load().then(() => setTimeout(() => this.observeReveals()));
+    this.seo.update(this.lang(), this.site.data());
+    this.site.load().then((data) => {
+      this.seo.update(this.lang(), data);
+      this.tracking.init(data.settings);
+      setTimeout(() => this.observeReveals());
+    });
   }
 
   digits(v: string): string {
@@ -78,8 +86,17 @@ export class HomePage implements AfterViewInit, OnDestroy {
     if (next === this.lang()) return;
     this.lang.set(next);
     localStorage.setItem('dencity_lang', next);
+    history.replaceState(null, '', next === 'ka' ? location.pathname : `${location.pathname}?lang=${next}`);
+    this.seo.update(next, this.site.data());
     this.applyDir(next);
     setTimeout(() => this.observeReveals());
+  }
+
+  private static initialLang(): Lang {
+    const fromUrl = new URLSearchParams(location.search).get('lang') as Lang | null;
+    if (fromUrl && LANGS.includes(fromUrl)) return fromUrl;
+    const saved = localStorage.getItem('dencity_lang') as Lang | null;
+    return saved && LANGS.includes(saved) ? saved : 'ka';
   }
 
   private applyDir(l: Lang): void {

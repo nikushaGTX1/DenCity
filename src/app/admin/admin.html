@@ -212,6 +212,37 @@
               <small>Google Maps → „გაზიარება“ → „რუკის ჩასმა“ → დააკოპირეთ მხოლოდ src="…" ბრჭყალებს შიგნით.</small>
             </label>
           </div>
+
+          <h3 class="sec">Google (ძიების შედეგები)</h3>
+          <div class="editor form-grid">
+            <label class="f full">
+              <span>ქუჩა და ნომერი (ლათინურად, Google-ისთვის)</span>
+              <input [(ngModel)]="d.settings.streetAddress" placeholder="12 Example St" />
+            </label>
+            <label class="f">
+              <span>იხსნება</span>
+              <input [(ngModel)]="d.settings.opens" placeholder="11:00" />
+            </label>
+            <label class="f">
+              <span>იხურება</span>
+              <input [(ngModel)]="d.settings.closes" placeholder="19:00" />
+            </label>
+          </div>
+
+          <h3 class="sec">რეკლამა და სტატისტიკა</h3>
+          <div class="editor form-grid">
+            <label class="f">
+              <span>Meta Pixel ID</span>
+              <input [(ngModel)]="d.settings.metaPixelId" placeholder="123456789012345" inputmode="numeric" />
+              <small>Meta Events Manager → Data sources → Pixel → ID (მხოლოდ ციფრები).</small>
+            </label>
+            <label class="f">
+              <span>Google tag ID (Analytics / Ads)</span>
+              <input [(ngModel)]="d.settings.googleTagId" placeholder="G-XXXXXXXXXX" />
+              <small>Google Analytics → Admin → Data streams → Measurement ID.</small>
+            </label>
+          </div>
+          <p class="hint">WhatsApp, Viber და ზარის ღილაკზე დაჭერა იგზავნება როგორც „Contact“ (Meta) და „contact“ (Google) — გამოიყენეთ რეკლამის კონვერსიად.</p>
           <p class="hint">სამუშაო საათები და მისამართი იცვლება „ტექსტები → კონტაქტი“ განყოფილებაში.</p>
         }
 

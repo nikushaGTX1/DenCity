@@ -41,6 +41,8 @@ export interface Content {
     follow: string;
   };
   footer: { tagline: string; rights: string };
+  /** Browser tab title and the text Google / Facebook show for the page. */
+  seo: { title: string; description: string };
 }
 
 export interface Settings {
@@ -51,6 +53,11 @@ export interface Settings {
   facebook: string;
   tiktok: string;
   mapEmbed: string;
+  streetAddress: string;
+  opens: string;
+  closes: string;
+  metaPixelId: string;
+  googleTagId: string;
 }
 
 export interface SiteImages {
@@ -157,6 +164,10 @@ export const DEFAULTS: SiteData = {
         follow: 'გამოგვყევით',
       },
       footer: { tagline: 'სტომატოლოგიური კლინიკა', rights: 'ყველა უფლება დაცულია.' },
+      seo: {
+        title: 'DenCity — სტომატოლოგიური კლინიკა თბილისში',
+        description: 'DenCity — თანამედროვე სტომატოლოგიური კლინიკა თბილისში: თერაპია, იმპლანტაცია, ორთოდონტია, გათეთრება. ჩაეწერეთ WhatsApp-ით ან Viber-ით.',
+      },
     },
     en: {
       nav: { services: 'Services', clinic: 'Clinic', why: 'Why us', contact: 'Contact', book: 'Book' },
@@ -214,6 +225,10 @@ export const DEFAULTS: SiteData = {
         follow: 'Follow us',
       },
       footer: { tagline: 'Dental Clinic', rights: 'All rights reserved.' },
+      seo: {
+        title: 'DenCity — Dental Clinic in Tbilisi',
+        description: 'DenCity is a modern dental clinic in Tbilisi: fillings, implants, orthodontics and whitening. Book via WhatsApp or Viber.',
+      },
     },
     ru: {
       nav: { services: 'Услуги', clinic: 'Клиника', why: 'Почему мы', contact: 'Контакты', book: 'Записаться' },
@@ -275,6 +290,10 @@ export const DEFAULTS: SiteData = {
         follow: 'Мы в соцсетях',
       },
       footer: { tagline: 'Стоматологическая клиника', rights: 'Все права защищены.' },
+      seo: {
+        title: 'DenCity — стоматологическая клиника в Тбилиси',
+        description: 'DenCity — современная стоматология в Тбилиси: лечение, имплантация, ортодонтия, отбеливание. Запись через WhatsApp или Viber.',
+      },
     },
     he: {
       nav: { services: 'שירותים', clinic: 'המרפאה', why: 'למה אנחנו', contact: 'צור קשר', book: 'קביעת תור' },
@@ -336,6 +355,10 @@ export const DEFAULTS: SiteData = {
         follow: 'עקבו אחרינו',
       },
       footer: { tagline: 'מרפאת שיניים', rights: 'כל הזכויות שמורות.' },
+      seo: {
+        title: 'DenCity — מרפאת שיניים בטביליסי',
+        description: 'DenCity — מרפאת שיניים מודרנית בטביליסי: טיפולי שיניים, השתלות, יישור שיניים והלבנה. קביעת תור בוואטסאפ או בוויבר.',
+      },
     },
   },
   settings: {
@@ -346,6 +369,11 @@ export const DEFAULTS: SiteData = {
     facebook: '',
     tiktok: '',
     mapEmbed: '',
+    streetAddress: '',
+    opens: '11:00',
+    closes: '19:00',
+    metaPixelId: '',
+    googleTagId: '',
   },
   images: {
     hero: 'images/reception.jpg',

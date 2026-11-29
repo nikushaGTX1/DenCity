@@ -36,9 +36,11 @@ const LABELS: Record<string, string> = {
   follow: 'სოც. ქსელების წარწერა',
   tagline: 'ლოგოს ქვეწარწერა',
   rights: 'უფლებების ტექსტი',
+  seo: 'Google / სოც. ქსელების გაზიარება (SEO)',
+  description: 'აღწერა (150–160 სიმბოლო)',
 };
 
-const LONG_KEYS = new Set(['text', 'quote', 'message']);
+const LONG_KEYS = new Set(['text', 'quote', 'message', 'description']);
 
 type Obj = Record<string, unknown>;
 

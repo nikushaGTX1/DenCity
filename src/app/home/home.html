@@ -39,9 +39,11 @@
     </nav>
 
     <div class="nav-actions">
-      <button class="lang" type="button" (click)="toggleLang()" aria-label="Change language">
-        <span [class.on]="lang() === 'ka'">ქა</span><span [class.on]="lang() === 'en'">EN</span>
-      </button>
+      <div class="lang" role="group" aria-label="Language">
+        @for (l of langs; track l.id) {
+          <button type="button" [class.on]="lang() === l.id" [attr.aria-pressed]="lang() === l.id" (click)="setLang(l.id)">{{ l.label }}</button>
+        }
+      </div>
       <a href="#contact" class="btn btn-gold btn-sm hide-sm">{{ t().nav.book }}</a>
       <button class="burger" type="button" (click)="menuOpen.set(!menuOpen())" [class.x]="menuOpen()" aria-label="Menu">
         <span></span><span></span>

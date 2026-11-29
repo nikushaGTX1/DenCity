@@ -11,7 +11,7 @@ import {
 import { NgTemplateOutlet } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SiteService } from '../core/site.service';
-import { ICONS, Lang } from '../core/site-data';
+import { ICONS, LANGS, Lang } from '../core/site-data';
 
 @Component({
   selector: 'app-home',
@@ -29,7 +29,14 @@ export class HomePage implements AfterViewInit, OnDestroy {
   readonly icons = ICONS;
   readonly url = SiteService.url;
 
-  readonly lang = signal<Lang>(localStorage.getItem('dencity_lang') === 'en' ? 'en' : 'ka');
+  readonly langs: { id: Lang; label: string }[] = [
+    { id: 'ka', label: 'ქა' },
+    { id: 'en', label: 'EN' },
+    { id: 'ru', label: 'RU' },
+  ];
+  readonly lang = signal<Lang>(
+    LANGS.includes(localStorage.getItem('dencity_lang') as Lang) ? (localStorage.getItem('dencity_lang') as Lang) : 'ka',
+  );
   readonly t = computed(() => this.site.data().content[this.lang()]);
   readonly s = this.site.settings;
   readonly images = this.site.images;
@@ -66,8 +73,8 @@ export class HomePage implements AfterViewInit, OnDestroy {
     return (v ?? '').replace(/\D/g, '');
   }
 
-  toggleLang(): void {
-    const next: Lang = this.lang() === 'ka' ? 'en' : 'ka';
+  setLang(next: Lang): void {
+    if (next === this.lang()) return;
     this.lang.set(next);
     localStorage.setItem('dencity_lang', next);
     document.documentElement.lang = next;

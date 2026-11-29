@@ -11,7 +11,7 @@ import {
 import { NgTemplateOutlet } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SiteService } from '../core/site.service';
-import { ICONS, LANGS, Lang } from '../core/site-data';
+import { ICONS, LANGS, Lang, RTL_LANGS } from '../core/site-data';
 
 @Component({
   selector: 'app-home',
@@ -33,6 +33,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
     { id: 'ka', label: 'ქა' },
     { id: 'en', label: 'EN' },
     { id: 'ru', label: 'RU' },
+    { id: 'he', label: 'HE' },
   ];
   readonly lang = signal<Lang>(
     LANGS.includes(localStorage.getItem('dencity_lang') as Lang) ? (localStorage.getItem('dencity_lang') as Lang) : 'ka',
@@ -65,7 +66,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
   readonly lightbox = signal<number | null>(null);
 
   constructor() {
-    document.documentElement.lang = this.lang();
+    this.applyDir(this.lang());
     this.site.load().then(() => setTimeout(() => this.observeReveals()));
   }
 
@@ -77,8 +78,13 @@ export class HomePage implements AfterViewInit, OnDestroy {
     if (next === this.lang()) return;
     this.lang.set(next);
     localStorage.setItem('dencity_lang', next);
-    document.documentElement.lang = next;
+    this.applyDir(next);
     setTimeout(() => this.observeReveals());
+  }
+
+  private applyDir(l: Lang): void {
+    document.documentElement.lang = l;
+    document.documentElement.dir = RTL_LANGS.includes(l) ? 'rtl' : 'ltr';
   }
 
   closeMenu(): void {
@@ -123,6 +129,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.observer?.disconnect();
     document.body.style.overflow = '';
+    document.documentElement.dir = 'ltr';
   }
 
   /** Re-run after data loads: @for blocks may have rendered new .reveal elements. */

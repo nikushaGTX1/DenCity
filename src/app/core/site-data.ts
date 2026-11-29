@@ -1,5 +1,6 @@
-export type Lang = 'ka' | 'en' | 'ru';
-export const LANGS: Lang[] = ['ka', 'en', 'ru'];
+export type Lang = 'ka' | 'en' | 'ru' | 'he';
+export const LANGS: Lang[] = ['ka', 'en', 'ru', 'he'];
+export const RTL_LANGS: Lang[] = ['he'];
 export type Span = '' | 'tall' | 'wide' | 'big';
 
 export interface IconCard {
@@ -150,7 +151,7 @@ export const DEFAULTS: SiteData = {
         message: 'გამარჯობა! მსურს ვიზიტზე ჩაწერა.',
         phone: 'ტელეფონი',
         hours: 'სამუშაო საათები',
-        hoursValue: 'ორშ – შაბ: 10:00 – 19:00',
+        hoursValue: 'ორშ – შაბ: 11:00 – 19:00',
         address: 'მისამართი',
         addressValue: 'თბილისი, საქართველო',
         follow: 'გამოგვყევით',
@@ -207,7 +208,7 @@ export const DEFAULTS: SiteData = {
         message: 'Hello! I would like to book a visit.',
         phone: 'Phone',
         hours: 'Working hours',
-        hoursValue: 'Mon – Sat: 10:00 – 19:00',
+        hoursValue: 'Mon – Sat: 11:00 – 19:00',
         address: 'Address',
         addressValue: 'Tbilisi, Georgia',
         follow: 'Follow us',
@@ -268,12 +269,73 @@ export const DEFAULTS: SiteData = {
         message: 'Здравствуйте! Хочу записаться на приём.',
         phone: 'Телефон',
         hours: 'Часы работы',
-        hoursValue: 'Пн – Сб: 10:00 – 19:00',
+        hoursValue: 'Пн – Сб: 11:00 – 19:00',
         address: 'Адрес',
         addressValue: 'Тбилиси, Грузия',
         follow: 'Мы в соцсетях',
       },
       footer: { tagline: 'Стоматологическая клиника', rights: 'Все права защищены.' },
+    },
+    he: {
+      nav: { services: 'שירותים', clinic: 'המרפאה', why: 'למה אנחנו', contact: 'צור קשר', book: 'קביעת תור' },
+      hero: {
+        eyebrow: 'מרפאת שיניים',
+        title1: 'החיוך שלכם —',
+        title2: 'האומנות שלנו',
+        text: 'ציוד מתקדם, רופאים מנוסים ואווירה נעימה — הכול במקום אחד, בשביל חיוך בריא ויפה.',
+        cta: 'לקביעת תור',
+        call: 'התקשרו אלינו',
+        badges: ['טיפול ללא כאב', 'עיקור מלא', 'טכנולוגיה מתקדמת'],
+        card: 'קביעת תור בטלפון',
+      },
+      services: {
+        eyebrow: 'מה אנחנו מציעים',
+        title: 'השירותים שלנו',
+        text: 'מגוון מלא של טיפולי שיניים במרפאה אחת — ממניעה ועד אסתטיקה.',
+        items: [
+          card('tooth', 'טיפולי שיניים', 'טיפול בעששת וסתימות אסתטיות מחומרים מתקדמים.'),
+          card('canal', 'טיפולי שורש', 'טיפול שורש מדויק עם מינימום אי-נוחות.'),
+          card('implant', 'השתלות', 'שיקום אמין של שיניים חסרות בעזרת שתלים איכותיים.'),
+          card('crown', 'שיקום הפה', 'כתרים, ציפויים ותותבות עם מראה טבעי.'),
+          card('braces', 'יישור שיניים', 'תיקון הסגר בעזרת גשר או קשתיות שקופות.'),
+          card('sparkle', 'הלבנה', 'הלבנה מקצועית ועיצוב חיוך אסתטי.'),
+          card('clean', 'ניקוי מקצועי', 'הסרת רובד ואבנית, הברקה ומניעה.'),
+          card('child', 'רפואת שיניים לילדים', 'גישה רגישה ורגועה למטופלים הצעירים.'),
+        ],
+      },
+      clinic: {
+        eyebrow: 'עיצוב פנים',
+        title: 'המרפאה שלנו',
+        text: 'מקום שבו ניקיון, שקט ואלגנטיות נפגשים.',
+      },
+      quote: 'החיוך הוא התכשיט היפה ביותר שאתם עונדים כל יום.',
+      why: {
+        eyebrow: 'היתרונות שלנו',
+        title: 'למה DenCity?',
+        items: [
+          card('doctor', 'רופאים מנוסים', 'מומחים שמתמקצעים כל הזמן ודואגים לכל מטופל.'),
+          card('device', 'ציוד מתקדם', 'מכשור חדיש לאבחון וטיפול מדויקים.'),
+          card('shield', 'בטיחות', 'עיקור מלא של כל הכלים לפי תקנים בינלאומיים.'),
+          card('heart', 'נוחות', 'אווירה נעימה ויחס אישי כבר מהביקור הראשון.'),
+        ],
+        steps: ['ייעוץ', 'אבחון', 'תוכנית טיפול', 'חיוך יפה'],
+      },
+      contact: {
+        eyebrow: 'צרו קשר',
+        title: 'קביעת תור',
+        text: 'כתבו לנו בוואטסאפ או בוויבר, או פשוט התקשרו — המזכירות תתאים לכם מועד נוח.',
+        whatsapp: 'כתבו לנו בוואטסאפ',
+        viber: 'כתבו לנו בוויבר',
+        call: 'התקשרו אלינו',
+        message: 'שלום! אני רוצה לקבוע תור.',
+        phone: 'טלפון',
+        hours: 'שעות פעילות',
+        hoursValue: 'שני – שבת: \u206611:00 – 19:00\u2069',
+        address: 'כתובת',
+        addressValue: 'טביליסי, גאורגיה',
+        follow: 'עקבו אחרינו',
+      },
+      footer: { tagline: 'מרפאת שיניים', rights: 'כל הזכויות שמורות.' },
     },
   },
   settings: {

@@ -14,8 +14,8 @@
   --line: rgba(169, 122, 44, 0.22);
   --radius: 18px;
   --shadow: 0 20px 50px -20px rgba(30, 22, 10, 0.25);
-  --serif: 'Noto Serif Georgian', 'Playfair Display', Georgia, serif;
-  --sans: 'Noto Sans Georgian', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Noto Serif Georgian', 'Playfair Display', 'Noto Serif Hebrew', Georgia, serif;
+  --sans: 'Noto Sans Georgian', 'Noto Sans', 'Noto Sans Hebrew', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --latin: 'Playfair Display', Georgia, serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -1398,5 +1398,58 @@ h3 {
   }
   .lb-count {
     bottom: 22px;
+  }
+}
+
+/* ================= RTL (Hebrew) ================= */
+[dir='rtl'] .hero-watermark {
+  left: auto;
+  right: -180px;
+}
+[dir='rtl'] .arch-line {
+  inset: -16px 16px 16px -16px;
+}
+[dir='rtl'] .svc-num {
+  right: auto;
+  left: 24px;
+}
+[dir='rtl'] .ch-arrow {
+  transform: scaleX(-1);
+}
+@media (hover: hover) {
+  [dir='rtl'] .channel:hover .ch-arrow {
+    transform: scaleX(-1) translateX(4px);
+  }
+}
+[dir='rtl'] .channels-mark {
+  right: auto;
+  left: -30px;
+}
+[dir='rtl'] .fab-wa {
+  right: auto;
+  left: 22px;
+}
+[dir='rtl'] .g-zoom {
+  right: auto;
+  left: 16px;
+}
+/* phone numbers and the brand stay left-to-right inside Hebrew text */
+[dir='rtl'] .float-card strong,
+[dir='rtl'] .info a,
+[dir='rtl'] .f-phone,
+[dir='rtl'] .ch-text small,
+[dir='rtl'] .nav-phone {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir='rtl'] .lb {
+  direction: ltr;
+}
+@media (max-width: 600px) {
+  [dir='rtl'] .fab-wa {
+    left: 16px;
+  }
+  .lang button {
+    padding: 4px 8px;
   }
 }

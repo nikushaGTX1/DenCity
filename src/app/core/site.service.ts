@@ -24,6 +24,7 @@ export class SiteService {
               ka: mergeDeep(DEFAULTS.content.ka, remote.content?.ka),
               en: mergeDeep(DEFAULTS.content.en, remote.content?.en),
               ru: mergeDeep(DEFAULTS.content.ru, remote.content?.ru),
+              he: mergeDeep(DEFAULTS.content.he, remote.content?.he),
             },
             settings: mergeDeep(DEFAULTS.settings, remote.settings),
             images: mergeDeep(DEFAULTS.images, remote.images),

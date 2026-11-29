@@ -86,6 +86,7 @@
               <button type="button" [class.on]="lang() === 'ka'" (click)="lang.set('ka')">ქართული</button>
               <button type="button" [class.on]="lang() === 'en'" (click)="lang.set('en')">English</button>
               <button type="button" [class.on]="lang() === 'ru'" (click)="lang.set('ru')">Русский</button>
+              <button type="button" [class.on]="lang() === 'he'" (click)="lang.set('he')">עברית</button>
             </div>
             <div class="bar-actions">
               <button type="button" class="btn-ghost" (click)="resetTexts()">საწყისი ტექსტები</button>
@@ -95,7 +96,7 @@
           <p class="hint">დააჭირეთ სექციას გასახსნელად. ცვლილებები საიტზე გამოჩნდება „შენახვის“ შემდეგ.</p>
           @if (content(); as c) {
             @for (l of [lang()]; track l) {
-              <div class="editor"><app-field-editor [obj]="c" /></div>
+              <div class="editor" [attr.dir]="lang() === 'he' ? 'rtl' : null"><app-field-editor [obj]="c" /></div>
             }
           }
         }

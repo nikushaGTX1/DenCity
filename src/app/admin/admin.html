@@ -241,6 +241,64 @@
           <p class="hint">გვერდის სათაური, ტექსტი და Google-ის აღწერა იცვლება „ტექსტები → ფასების გვერდი“ განყოფილებაში.</p>
         }
 
+        <!-- ---------- RESULTS ---------- -->
+        @if (tab() === 'results') {
+          <div class="bar">
+            <div class="seg">
+              @for (l of langTabs; track l.id) {
+                <button type="button" [class.on]="lang() === l.id" (click)="lang.set(l.id)">{{ l.label }}</button>
+              }
+            </div>
+            <button type="button" class="btn-gold" [disabled]="busy() || uploading() > 0" (click)="save(['results'])">შენახვა</button>
+          </div>
+          <p class="hint">
+            თითო შედეგს აქვს ორი ფოტო: „მანამდე“ და „შემდეგ“ — საიტზე ისინი შედარდება გადასაწევი ხაზით. თუ მხოლოდ
+            ერთი ფოტოა, ის ჩვეულებრივად გამოჩნდება. სექცია მთავარ გვერდზე ჩნდება, როცა ერთი შედეგი მაინც არის დამატებული.
+          </p>
+
+          <div class="res-ed" [attr.dir]="lang() === 'he' ? 'rtl' : null">
+            @for (r of d.results; track $index; let ri = $index, rfirst = $first, rlast = $last) {
+              <section class="res-card">
+                <div class="res-pair">
+                  @for (sd of sides; track sd) {
+                    <div class="res-slot">
+                      <b>{{ sd === 'before' ? 'მანამდე' : 'შემდეგ' }}</b>
+                      <div class="thumb">
+                        @if (r[sd]) {
+                          <img [src]="url(r[sd])" alt="" />
+                        } @else {
+                          <span class="empty-thumb">ფოტო არ არის</span>
+                        }
+                      </div>
+                      <div class="row">
+                        <label class="btn-ghost sm">
+                          ატვირთვა
+                          <input type="file" accept="image/*" hidden (change)="onResultFile($event, ri, sd)" />
+                        </label>
+                        <button type="button" class="btn-ghost sm" (click)="picker.set({ result: ri, side: sd })">ბიბლიოთეკიდან</button>
+                        @if (r[sd]) {
+                          <button type="button" class="icon-btn danger" (click)="setResult(ri, sd, '')" title="ფოტოს მოხსნა">✕</button>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+                <label class="f">
+                  <span>წარწერა (არასავალდებულო)</span>
+                  <input [(ngModel)]="r.title[lang()]" [placeholder]="r.title.ka || 'მაგ.: ცირკონის გვირგვინები'" />
+                </label>
+                <div class="row res-actions">
+                  <button type="button" class="icon-btn" [disabled]="rfirst" (click)="moveResult(ri, -1)" title="წინ">↑</button>
+                  <button type="button" class="icon-btn" [disabled]="rlast" (click)="moveResult(ri, 1)" title="უკან">↓</button>
+                  <button type="button" class="icon-btn danger" (click)="removeResult(ri)" title="წაშლა">✕</button>
+                </div>
+              </section>
+            }
+            <button type="button" class="add big" (click)="addResult()">+ ახალი შედეგი</button>
+          </div>
+          <p class="hint">პაციენტის ფოტოს გამოქვეყნებამდე აიღეთ მისი თანხმობა.</p>
+        }
+
         <!-- ---------- CONTACTS ---------- -->
         @if (tab() === 'contacts') {
           <div class="bar">

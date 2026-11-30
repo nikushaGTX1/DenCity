@@ -1,4 +1,4 @@
-import { DEFAULT_PRICES, DEFAULT_PRICES_TEXT, PriceList, PricesText } from './prices-data';
+import { DEFAULT_PRICES, DEFAULT_PRICES_TEXT, Localized, PriceList, PricesText } from './prices-data';
 
 export type Lang = 'ka' | 'en' | 'ru' | 'he';
 export const LANGS: Lang[] = ['ka', 'en', 'ru', 'he'];
@@ -47,6 +47,8 @@ export interface Content {
   seo: { title: string; description: string };
   /** Texts of the /prices page. */
   pricesPage: PricesText;
+  /** "Results of our treatments" section on the home page. */
+  results: { eyebrow: string; title: string; text: string; before: string; after: string };
 }
 
 export interface Settings {
@@ -83,6 +85,14 @@ export interface SiteData {
   images: SiteImages;
   gallery: GalleryItem[];
   prices: PriceList;
+  /** Treatment result photos; the home page section is hidden while this is empty. */
+  results: ResultCase[];
+}
+
+export interface ResultCase {
+  before: string;
+  after: string;
+  title: Localized;
 }
 
 /** Stroke-only line icons on a 24x24 grid, picked by key in the admin panel. */
@@ -176,6 +186,13 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity — თანამედროვე სტომატოლოგიური კლინიკა თბილისში: თერაპია, იმპლანტაცია, ორთოდონტია, გათეთრება. ჩაეწერეთ WhatsApp-ით ან Viber-ით.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.ka,
+      results: {
+        eyebrow: 'შედეგები',
+        title: 'ჩვენ მიერ შესრულებული მკურნალობის შედეგები',
+        text: 'რეალური პაციენტები, რეალური შედეგები. გადაწიეთ ხაზი, რომ შეადაროთ „მანამდე“ და „შემდეგ“.',
+        before: 'მანამდე',
+        after: 'შემდეგ',
+      },
     },
     en: {
       nav: { services: 'Services', prices: 'Prices', clinic: 'Clinic', why: 'Why us', contact: 'Contact', book: 'Book' },
@@ -238,6 +255,13 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity is a modern dental clinic in Tbilisi: fillings, implants, orthodontics and whitening. Book via WhatsApp or Viber.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.en,
+      results: {
+        eyebrow: 'Results',
+        title: 'Results of our treatments',
+        text: 'Real patients, real results. Drag the line to compare before and after.',
+        before: 'Before',
+        after: 'After',
+      },
     },
     ru: {
       nav: { services: 'Услуги', prices: 'Цены', clinic: 'Клиника', why: 'Почему мы', contact: 'Контакты', book: 'Записаться' },
@@ -304,6 +328,13 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity — современная стоматология в Тбилиси: лечение, имплантация, ортодонтия, отбеливание. Запись через WhatsApp или Viber.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.ru,
+      results: {
+        eyebrow: 'Результаты',
+        title: 'Результаты нашего лечения',
+        text: 'Реальные пациенты — реальные результаты. Передвиньте линию, чтобы сравнить «до» и «после».',
+        before: 'До',
+        after: 'После',
+      },
     },
     he: {
       nav: { services: 'שירותים', prices: 'מחירים', clinic: 'המרפאה', why: 'למה אנחנו', contact: 'צור קשר', book: 'קביעת תור' },
@@ -370,6 +401,13 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity — מרפאת שיניים מודרנית בטביליסי: טיפולי שיניים, השתלות, יישור שיניים והלבנה. קביעת תור בוואטסאפ או בוויבר.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.he,
+      results: {
+        eyebrow: 'תוצאות',
+        title: 'תוצאות הטיפולים שלנו',
+        text: 'מטופלים אמיתיים, תוצאות אמיתיות. גררו את הקו כדי להשוות בין לפני ואחרי.',
+        before: 'לפני',
+        after: 'אחרי',
+      },
     },
   },
   settings: {
@@ -404,6 +442,7 @@ export const DEFAULTS: SiteData = {
     { src: 'images/doors.jpg', span: '' },
   ],
   prices: DEFAULT_PRICES,
+  results: [],
 };
 
 /**

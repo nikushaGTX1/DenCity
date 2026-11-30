@@ -766,3 +766,49 @@ button:disabled {
     flex-wrap: wrap;
   }
 }
+
+/* ---------- results editor ---------- */
+.res-ed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+}
+.res-ed .add.big {
+  grid-column: 1 / -1;
+}
+.res-card {
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.res-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.res-slot {
+  display: grid;
+  gap: 8px;
+}
+.res-slot b {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.empty-thumb {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.res-actions {
+  justify-content: flex-end;
+}
+@media (max-width: 600px) {
+  .res-ed {
+    grid-template-columns: 1fr;
+  }
+}

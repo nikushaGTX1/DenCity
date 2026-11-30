@@ -51,6 +51,9 @@ const LABELS: Record<string, string> = {
   ctaText: 'ქვედა ბლოკის ტექსტი',
   home: '„მთავარი“',
   viewAll: 'ღილაკი მთავარ გვერდზე',
+  results: 'შედეგები (მანამდე / შემდეგ)',
+  before: '„მანამდე“',
+  after: '„შემდეგ“',
   seo: 'Google / სოც. ქსელების გაზიარება (SEO)',
   description: 'აღწერა (150–160 სიმბოლო)',
 };

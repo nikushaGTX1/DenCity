@@ -147,6 +147,35 @@
     </div>
   </section>
 
+  <!-- ============ RESULTS ============ -->
+  @if (results().length) {
+    <section id="results" class="section marble">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="eyebrow">{{ t().results.eyebrow }}</p>
+          <h2>{{ t().results.title }}</h2>
+          <p class="sub">{{ t().results.text }}</p>
+        </header>
+        <div class="res-grid" [class.res-one]="results().length === 1" [class.res-two]="results().length === 2">
+          @for (r of results(); track $index) {
+            <figure class="res reveal" [style.--d]="$index * 0.08 + 's'">
+              <app-before-after
+                [before]="url(r.before)"
+                [after]="url(r.after)"
+                [alt]="caseTitle(r) || t().results.title"
+                [beforeLabel]="t().results.before"
+                [afterLabel]="t().results.after"
+              />
+              @if (caseTitle(r)) {
+                <figcaption>{{ caseTitle(r) }}</figcaption>
+              }
+            </figure>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
   <!-- ============ QUOTE ============ -->
   <section class="quote">
     <div class="quote-bg" [style.background-image]="'url(' + url(images().quote) + ')'"></div>

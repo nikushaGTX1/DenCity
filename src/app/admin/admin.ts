@@ -10,7 +10,8 @@ import { GalleryItem, ICONS, Lang, SiteData, Span } from '../core/site-data';
 import { Localized, PriceCategory, PriceItem } from '../core/prices-data';
 import { FieldEditor } from './field-editor';
 
-type Tab = 'texts' | 'prices' | 'photos' | 'contacts' | 'password';
+type ResultSlot = { result: number; side: 'before' | 'after' };
+type Tab = 'texts' | 'prices' | 'results' | 'photos' | 'contacts' | 'password';
 type Slot = 'hero' | 'storefront' | 'quote';
 
 interface Media {
@@ -38,6 +39,7 @@ export class AdminPage {
   readonly tabs: { id: Tab; label: string; icon: string }[] = [
     { id: 'texts', label: 'ტექსტები', icon: 'M4 6h16M4 12h16M4 18h10' },
     { id: 'prices', label: 'ფასები', icon: 'M20 12 12 20 4 12V4h8l8 8ZM8 8h.01' },
+    { id: 'results', label: 'შედეგები', icon: 'M3 5h8v14H3zM13 5h8v14h-8zM7 9v6M17 9v6' },
     { id: 'photos', label: 'ფოტოები', icon: 'M4 5h16v14H4zM4 15l4-4 5 5 3-3 4 4M15 9h.01' },
     { id: 'contacts', label: 'კონტაქტი და სოც. ქსელები', icon: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2' },
     { id: 'password', label: 'პაროლი', icon: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4' },
@@ -62,7 +64,7 @@ export class AdminPage {
   readonly busy = signal(false);
   readonly uploading = signal(0);
   readonly toast = signal<{ ok: boolean; text: string } | null>(null);
-  readonly picker = signal<Slot | 'gallery' | null>(null);
+  readonly picker = signal<Slot | 'gallery' | ResultSlot | null>(null);
   readonly menuOpen = signal(false);
 
   readonly content = computed(() => {
@@ -227,6 +229,41 @@ export class AdminPage {
     return (v ?? '').replace(/[^\d.]/g, '');
   }
 
+  // ---------- results (before / after) ----------
+  readonly sides = ['before', 'after'] as const;
+
+  addResult(): void {
+    this.draft()!.results.push({ before: '', after: '', title: { ka: '', en: '', ru: '', he: '' } });
+    this.touch();
+  }
+
+  removeResult(i: number): void {
+    if (!confirm('წავშალოთ ეს შედეგი?')) return;
+    this.draft()!.results.splice(i, 1);
+    this.touch();
+  }
+
+  moveResult(i: number, dir: number): void {
+    this.swap(this.draft()!.results, i, dir);
+  }
+
+  setResult(i: number, side: 'before' | 'after', src: string): void {
+    this.draft()!.results[i][side] = src;
+    this.touch();
+  }
+
+  async onResultFile(ev: Event, i: number, side: 'before' | 'after'): Promise<void> {
+    const inputEl = ev.target as HTMLInputElement;
+    const file = inputEl.files?.[0];
+    inputEl.value = '';
+    if (!file) return;
+    const m = await this.upload(file);
+    if (m) {
+      this.setResult(i, side, m.url);
+      this.notify(true, 'ატვირთულია — არ დაგავიწყდეთ „შენახვა“');
+    }
+  }
+
   // ---------- photos ----------
   async onFiles(ev: Event, target: Slot | 'gallery' | 'library'): Promise<void> {
     const inputEl = ev.target as HTMLInputElement;
@@ -286,7 +323,8 @@ export class AdminPage {
 
   pick(src: string): void {
     const p = this.picker();
-    if (p === 'gallery') this.addToGallery(src);
+    if (p && typeof p === 'object') this.setResult(p.result, p.side, src);
+    else if (p === 'gallery') this.addToGallery(src);
     else if (p) this.setSlot(p, src);
     this.picker.set(null);
   }
@@ -315,7 +353,11 @@ export class AdminPage {
   /** Every image the draft (and so the site, once saved) still points at. */
   readonly usedSrc = computed(() => {
     const d = this.draft();
-    return new Set(d ? [...d.gallery.map((g) => g.src), ...Object.values(d.images)] : []);
+    return new Set(
+      d
+        ? [...d.gallery.map((g) => g.src), ...Object.values(d.images), ...d.results.flatMap((r) => [r.before, r.after])]
+        : [],
+    );
   });
 
   /** Library = uploaded media plus the bundled photos that ship with the site. */

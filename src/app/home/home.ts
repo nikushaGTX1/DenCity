@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { BeforeAfter } from './before-after';
 import { LangService } from '../core/lang.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SiteService } from '../core/site.service';
@@ -20,7 +21,7 @@ import { ICONS, Lang } from '../core/site-data';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [NgTemplateOutlet, RouterLink, BeforeAfter],
   templateUrl: './home.html',
 })
 export class HomePage implements AfterViewInit, OnDestroy {
@@ -42,6 +43,12 @@ export class HomePage implements AfterViewInit, OnDestroy {
   readonly s = this.site.settings;
   readonly images = this.site.images;
   readonly gallery = this.site.gallery;
+  readonly results = computed(() => this.site.data().results.filter((r) => r.before || r.after));
+
+  /** Title in the visitor's language, falling back to Georgian. */
+  caseTitle(r: { title: Record<string, string> }): string {
+    return r.title?.[this.lang()]?.trim() || r.title?.['ka'] || '';
+  }
 
   readonly phoneHref = computed(() => 'tel:+995' + this.digits(this.s().phone).replace(/^995/, ''));
   readonly whatsappHref = computed(

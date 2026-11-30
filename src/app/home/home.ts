@@ -73,9 +73,15 @@ export class HomePage implements AfterViewInit, OnDestroy {
   /** Only Google Maps embed URLs are allowed into the iframe. */
   readonly mapUrl = computed<SafeResourceUrl | null>(() => {
     const m = this.s().mapEmbed?.trim();
-    return m && /^https:\/\/www\.google\.com\/maps\/embed\?/.test(m)
+    return m && /^https:\/\/www\.google\.com\/maps(\/embed)?\?/.test(m) && (m.includes('/embed?') || m.includes('output=embed'))
       ? this.sanitizer.bypassSecurityTrustResourceUrl(m)
       : null;
+  });
+
+  /** Only https Google Maps links are opened from the address and map card. */
+  readonly mapLink = computed(() => {
+    const l = this.s().mapLink?.trim();
+    return l && /^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//.test(l) ? l : null;
   });
 
   readonly scrolled = signal(false);

@@ -41,6 +41,7 @@ export interface Content {
     address: string;
     addressValue: string;
     follow: string;
+    directions: string;
   };
   footer: { tagline: string; rights: string };
   /** Browser tab title and the text Google / Facebook show for the page. */
@@ -72,6 +73,8 @@ export interface Settings {
   facebook: string;
   tiktok: string;
   mapEmbed: string;
+  /** Link opened by "Open in Google Maps" and by clicking the address. */
+  mapLink: string;
   streetAddress: string;
   opens: string;
   closes: string;
@@ -188,8 +191,9 @@ export const DEFAULTS: SiteData = {
         hours: 'სამუშაო საათები',
         hoursValue: 'ორშ – შაბ: 11:00 – 19:00',
         address: 'მისამართი',
-        addressValue: 'თბილისი, საქართველო',
+        addressValue: 'ელიზბარ მინდელის ქ. 7ბ, თბილისი',
         follow: 'გამოგვყევით',
+        directions: 'Google Maps-ში გახსნა',
       },
       footer: { tagline: 'სტომატოლოგიური კლინიკა', rights: 'ყველა უფლება დაცულია.' },
       seo: {
@@ -274,8 +278,9 @@ export const DEFAULTS: SiteData = {
         hours: 'Working hours',
         hoursValue: 'Mon – Sat: 11:00 – 19:00',
         address: 'Address',
-        addressValue: 'Tbilisi, Georgia',
+        addressValue: '7b Elizbar Mindeli St, Tbilisi',
         follow: 'Follow us',
+        directions: 'Open in Google Maps',
       },
       footer: { tagline: 'Dental Clinic', rights: 'All rights reserved.' },
       seo: {
@@ -364,8 +369,9 @@ export const DEFAULTS: SiteData = {
         hours: 'Часы работы',
         hoursValue: 'Пн – Сб: 11:00 – 19:00',
         address: 'Адрес',
-        addressValue: 'Тбилиси, Грузия',
+        addressValue: 'ул. Элизбара Миндели, 7б, Тбилиси',
         follow: 'Мы в соцсетях',
+        directions: 'Открыть в Google Maps',
       },
       footer: { tagline: 'Стоматологическая клиника', rights: 'Все права защищены.' },
       seo: {
@@ -454,8 +460,9 @@ export const DEFAULTS: SiteData = {
         hours: 'שעות פעילות',
         hoursValue: 'שני – שבת: \u206611:00 – 19:00\u2069',
         address: 'כתובת',
-        addressValue: 'טביליסי, גאורגיה',
+        addressValue: 'רחוב אליזבר מינדלי 7b, טביליסי',
         follow: 'עקבו אחרינו',
+        directions: 'פתיחה ב-Google Maps',
       },
       footer: { tagline: 'מרפאת שיניים', rights: 'כל הזכויות שמורות.' },
       seo: {
@@ -497,8 +504,9 @@ export const DEFAULTS: SiteData = {
     instagramDoctor: 'https://www.instagram.com/dr.shalamberidze.nazi',
     facebook: 'https://www.facebook.com/share/1FvxZZ9AEG/',
     tiktok: 'https://www.tiktok.com/@nazishalamberidze6',
-    mapEmbed: '',
-    streetAddress: '',
+    mapEmbed: 'https://www.google.com/maps?q=7b+Elizbar+Mindeli+St,+Tbilisi,+Georgia&z=16&output=embed',
+    mapLink: 'https://maps.app.goo.gl/XGoiPK3dQYH6ph5j7',
+    streetAddress: '7b Elizbar Mindeli St',
     opens: '11:00',
     closes: '19:00',
     metaPixelId: '',

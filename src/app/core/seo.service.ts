@@ -82,6 +82,7 @@ export class SeoService {
           closes: data.settings.closes || '19:00',
         },
       ],
+      hasMap: data.settings.mapLink?.trim() || undefined,
       availableLanguage: LANGS,
       sameAs: sameAs.length ? sameAs : undefined,
     };

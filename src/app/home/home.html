@@ -262,7 +262,14 @@
           </li>
           <li>
             <svg viewBox="0 0 24 24" class="ico"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12ZM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" /></svg>
-            <div><small>{{ t().contact.address }}</small><span>{{ t().contact.addressValue }}</span></div>
+            <div>
+              <small>{{ t().contact.address }}</small>
+              @if (mapLink(); as ml) {
+                <a class="addr" [href]="ml" target="_blank" rel="noopener">{{ t().contact.addressValue }}</a>
+              } @else {
+                <span>{{ t().contact.addressValue }}</span>
+              }
+            </div>
           </li>
         </ul>
       </div>
@@ -307,7 +314,21 @@
 
     @if (mapUrl(); as m) {
       <div class="wrap map reveal">
-        <iframe [src]="m" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <iframe [src]="m" [title]="'DenCity — ' + t().contact.addressValue" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-card">
+          <span class="map-pin"><ng-container *ngTemplateOutlet="mark" /></span>
+          <div class="map-info">
+            <strong>DenCity</strong>
+            <span>{{ t().contact.addressValue }}</span>
+            <small>{{ t().contact.hoursValue }}</small>
+          </div>
+          @if (mapLink(); as ml) {
+            <a class="btn btn-gold btn-sm" [href]="ml" target="_blank" rel="noopener">
+              {{ t().contact.directions }}
+              <svg viewBox="0 0 24 24" class="ico flip-rtl"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          }
+        </div>
       </div>
     }
   </section>

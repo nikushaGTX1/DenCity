@@ -32,4 +32,36 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/?lang=he"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/"/>
   </url>
+  <url>
+    <loc>https://dencity-mvgs.onrender.com/prices</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/prices"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/prices?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/prices?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/prices?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/prices"/>
+  </url>
+  <url>
+    <loc>https://dencity-mvgs.onrender.com/prices?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/prices"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/prices?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/prices?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/prices?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/prices"/>
+  </url>
+  <url>
+    <loc>https://dencity-mvgs.onrender.com/prices?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/prices"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/prices?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/prices?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/prices?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/prices"/>
+  </url>
+  <url>
+    <loc>https://dencity-mvgs.onrender.com/prices?lang=he</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/prices"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/prices?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/prices?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/prices?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/prices"/>
+  </url>
 </urlset>

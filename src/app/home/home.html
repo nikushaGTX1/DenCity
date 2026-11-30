@@ -32,6 +32,7 @@
 
     <nav class="links" [class.open]="menuOpen()">
       <a href="#services" (click)="closeMenu()">{{ t().nav.services }}</a>
+      <a routerLink="/prices" [queryParams]="langSvc.query()" (click)="closeMenu()">{{ t().nav.prices }}</a>
       <a href="#clinic" (click)="closeMenu()">{{ t().nav.clinic }}</a>
       <a href="#why" (click)="closeMenu()">{{ t().nav.why }}</a>
       <a href="#contact" (click)="closeMenu()">{{ t().nav.contact }}</a>
@@ -116,6 +117,12 @@
             <p>{{ s.text }}</p>
           </article>
         }
+      </div>
+      <div class="svc-more reveal">
+        <a routerLink="/prices" [queryParams]="langSvc.query()" class="btn btn-dark">
+          {{ t().pricesPage.viewAll }}
+          <svg viewBox="0 0 24 24" class="ico flip-rtl"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
       </div>
     </div>
   </section>

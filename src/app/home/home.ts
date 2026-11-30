@@ -9,16 +9,18 @@ import {
   signal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { LangService } from '../core/lang.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SiteService } from '../core/site.service';
 import { SeoService } from '../core/seo.service';
 import { TrackingService } from '../core/tracking.service';
-import { ICONS, LANGS, Lang, RTL_LANGS } from '../core/site-data';
+import { ICONS, Lang } from '../core/site-data';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './home.html',
 })
 export class HomePage implements AfterViewInit, OnDestroy {
@@ -33,14 +35,9 @@ export class HomePage implements AfterViewInit, OnDestroy {
   readonly icons = ICONS;
   readonly url = SiteService.url;
 
-  readonly langs: { id: Lang; label: string }[] = [
-    { id: 'ka', label: 'ქა' },
-    { id: 'en', label: 'EN' },
-    { id: 'ru', label: 'RU' },
-    { id: 'he', label: 'HE' },
-  ];
-  /** ?lang=xx (used by search engines and ads) wins over the visitor's saved choice. */
-  readonly lang = signal<Lang>(HomePage.initialLang());
+  readonly langSvc = inject(LangService);
+  readonly langs = this.langSvc.options;
+  readonly lang = this.langSvc.lang;
   readonly t = computed(() => this.site.data().content[this.lang()]);
   readonly s = this.site.settings;
   readonly images = this.site.images;
@@ -69,7 +66,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
   readonly lightbox = signal<number | null>(null);
 
   constructor() {
-    this.applyDir(this.lang());
+    this.langSvc.applyDir();
     this.seo.update(this.lang(), this.site.data());
     this.site.load().then((data) => {
       this.seo.update(this.lang(), data);
@@ -84,24 +81,9 @@ export class HomePage implements AfterViewInit, OnDestroy {
 
   setLang(next: Lang): void {
     if (next === this.lang()) return;
-    this.lang.set(next);
-    localStorage.setItem('dencity_lang', next);
-    history.replaceState(null, '', next === 'ka' ? location.pathname : `${location.pathname}?lang=${next}`);
+    this.langSvc.set(next);
     this.seo.update(next, this.site.data());
-    this.applyDir(next);
     setTimeout(() => this.observeReveals());
-  }
-
-  private static initialLang(): Lang {
-    const fromUrl = new URLSearchParams(location.search).get('lang') as Lang | null;
-    if (fromUrl && LANGS.includes(fromUrl)) return fromUrl;
-    const saved = localStorage.getItem('dencity_lang') as Lang | null;
-    return saved && LANGS.includes(saved) ? saved : 'ka';
-  }
-
-  private applyDir(l: Lang): void {
-    document.documentElement.lang = l;
-    document.documentElement.dir = RTL_LANGS.includes(l) ? 'rtl' : 'ltr';
   }
 
   closeMenu(): void {
@@ -146,7 +128,6 @@ export class HomePage implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.observer?.disconnect();
     document.body.style.overflow = '';
-    document.documentElement.dir = 'ltr';
   }
 
   /** Re-run after data loads: @for blocks may have rendered new .reveal elements. */

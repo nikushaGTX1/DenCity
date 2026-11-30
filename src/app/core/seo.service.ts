@@ -17,21 +17,23 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly doc = inject(DOCUMENT);
 
-  static pageUrl(lang: Lang): string {
-    return `${environment.siteUrl}/${lang === 'ka' ? '' : `?lang=${lang}`}`;
+  static pageUrl(lang: Lang, path = ''): string {
+    return `${environment.siteUrl}/${path}${lang === 'ka' ? '' : `?lang=${lang}`}`;
   }
 
-  update(lang: Lang, data: SiteData): void {
+  update(lang: Lang, data: SiteData, page: 'home' | 'prices' = 'home'): void {
     const c = data.content[lang];
-    const url = SeoService.pageUrl(lang);
-    this.title.setTitle(c.seo.title);
-    this.meta.updateTag({ name: 'description', content: c.seo.description });
-    this.meta.updateTag({ property: 'og:title', content: c.seo.title });
-    this.meta.updateTag({ property: 'og:description', content: c.seo.description });
+    const seo = page === 'prices' ? c.pricesPage.seo : c.seo;
+    const url = SeoService.pageUrl(lang, page === 'prices' ? 'prices' : '');
+    this.title.setTitle(seo.title);
+    this.meta.updateTag({ name: 'description', content: seo.description });
+    this.meta.updateTag({ property: 'og:title', content: seo.title });
+    this.meta.updateTag({ property: 'og:description', content: seo.description });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:locale', content: OG_LOCALE[lang] });
-    this.meta.updateTag({ name: 'twitter:title', content: c.seo.title });
-    this.meta.updateTag({ name: 'twitter:description', content: c.seo.description });
+    this.meta.updateTag({ name: 'twitter:title', content: seo.title });
+    this.meta.updateTag({ name: 'twitter:description', content: seo.description });
+    this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.link('canonical', url);
     this.jsonLd(lang, data);
   }

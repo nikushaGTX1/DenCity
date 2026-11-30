@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { DEFAULTS, GalleryItem, SiteData, mergeDeep } from './site-data';
+import { PriceList } from './prices-data';
 
 @Injectable({ providedIn: 'root' })
 export class SiteService {
@@ -29,6 +30,9 @@ export class SiteService {
             settings: mergeDeep(DEFAULTS.settings, remote.settings),
             images: mergeDeep(DEFAULTS.images, remote.images),
             gallery: Array.isArray(remote.gallery) ? (remote.gallery as GalleryItem[]) : DEFAULTS.gallery,
+            prices: Array.isArray((remote.prices as PriceList | undefined)?.categories)
+              ? (remote.prices as PriceList)
+              : DEFAULTS.prices,
           };
           this.data.set(merged);
           this.loaded.set(true);

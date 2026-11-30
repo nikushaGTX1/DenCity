@@ -6,10 +6,11 @@ import { environment } from '../../environments/environment';
 import { AuthService } from '../core/auth.service';
 import { SiteService } from '../core/site.service';
 import { SeoService } from '../core/seo.service';
-import { GalleryItem, Lang, SiteData, Span } from '../core/site-data';
+import { GalleryItem, ICONS, Lang, SiteData, Span } from '../core/site-data';
+import { Localized, PriceCategory, PriceItem } from '../core/prices-data';
 import { FieldEditor } from './field-editor';
 
-type Tab = 'texts' | 'photos' | 'contacts' | 'password';
+type Tab = 'texts' | 'prices' | 'photos' | 'contacts' | 'password';
 type Slot = 'hero' | 'storefront' | 'quote';
 
 interface Media {
@@ -36,6 +37,7 @@ export class AdminPage {
 
   readonly tabs: { id: Tab; label: string; icon: string }[] = [
     { id: 'texts', label: 'ტექსტები', icon: 'M4 6h16M4 12h16M4 18h10' },
+    { id: 'prices', label: 'ფასები', icon: 'M20 12 12 20 4 12V4h8l8 8ZM8 8h.01' },
     { id: 'photos', label: 'ფოტოები', icon: 'M4 5h16v14H4zM4 15l4-4 5 5 3-3 4 4M15 9h.01' },
     { id: 'contacts', label: 'კონტაქტი და სოც. ქსელები', icon: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2' },
     { id: 'password', label: 'პაროლი', icon: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4' },
@@ -76,6 +78,8 @@ export class AdminPage {
 
   constructor() {
     inject(SeoService).noindex();
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'ka';
     if (this.auth.token()) this.init();
   }
 
@@ -157,6 +161,70 @@ export class AdminPage {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  // ---------- prices ----------
+  readonly iconKeys = Object.keys(ICONS);
+  readonly icons = ICONS;
+  readonly langTabs: { id: Lang; label: string }[] = [
+    { id: 'ka', label: 'ქართული' },
+    { id: 'en', label: 'English' },
+    { id: 'ru', label: 'Русский' },
+    { id: 'he', label: 'עברית' },
+  ];
+
+  private blank(): Localized {
+    return { ka: '', en: '', ru: '', he: '' };
+  }
+
+  private touch(): void {
+    this.draft.set({ ...this.draft()! });
+  }
+
+  addCategory(): void {
+    this.draft()!.prices.categories.push({ icon: 'tooth', name: this.blank(), items: [this.newItem()] });
+    this.touch();
+  }
+
+  removeCategory(i: number): void {
+    const c = this.draft()!.prices.categories[i];
+    if (!confirm(`წავშალოთ კატეგორია „${c.name.ka || '—'}“ და მისი ${c.items.length} პოზიცია?`)) return;
+    this.draft()!.prices.categories.splice(i, 1);
+    this.touch();
+  }
+
+  moveCategory(i: number, dir: number): void {
+    this.swap(this.draft()!.prices.categories, i, dir);
+  }
+
+  newItem(): PriceItem {
+    return { name: this.blank(), note: this.blank(), price: '', priceTo: '', from: false };
+  }
+
+  addItem(c: PriceCategory): void {
+    c.items.push(this.newItem());
+    this.touch();
+  }
+
+  removePriceItem(c: PriceCategory, i: number): void {
+    c.items.splice(i, 1);
+    this.touch();
+  }
+
+  moveItemIn(c: PriceCategory, i: number, dir: number): void {
+    this.swap(c.items, i, dir);
+  }
+
+  private swap<T>(arr: T[], i: number, dir: number): void {
+    const j = i + dir;
+    if (j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+    this.touch();
+  }
+
+  /** Keeps only digits and one decimal point, so the site always shows a clean number. */
+  cleanNumber(v: string): string {
+    return (v ?? '').replace(/[^\d.]/g, '');
   }
 
   // ---------- photos ----------

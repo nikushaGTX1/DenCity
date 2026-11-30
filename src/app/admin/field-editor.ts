@@ -36,11 +36,26 @@ const LABELS: Record<string, string> = {
   follow: 'სოც. ქსელების წარწერა',
   tagline: 'ლოგოს ქვეწარწერა',
   rights: 'უფლებების ტექსტი',
+  prices: 'ფასების ბმული',
+  pricesPage: 'ფასების გვერდი',
+  search: 'ძებნის ველი',
+  all: 'ღილაკი „ყველა“',
+  from: '„-დან“ ({p} = ფასი)',
+  free: '„უფასო“',
+  onRequest: '„შეთანხმებით“',
+  ask: 'შეკითხვის ღილაკი',
+  askMessage: 'WhatsApp შეტყობინება სერვისზე',
+  empty: '„ვერაფერი მოიძებნა“',
+  disclaimer: 'შენიშვნა ფასების ქვეშ',
+  ctaTitle: 'ქვედა ბლოკის სათაური',
+  ctaText: 'ქვედა ბლოკის ტექსტი',
+  home: '„მთავარი“',
+  viewAll: 'ღილაკი მთავარ გვერდზე',
   seo: 'Google / სოც. ქსელების გაზიარება (SEO)',
   description: 'აღწერა (150–160 სიმბოლო)',
 };
 
-const LONG_KEYS = new Set(['text', 'quote', 'message', 'description']);
+const LONG_KEYS = new Set(['text', 'quote', 'message', 'description', 'disclaimer']);
 
 type Obj = Record<string, unknown>;
 

@@ -175,6 +175,72 @@
           </div>
         }
 
+        <!-- ---------- PRICES ---------- -->
+        @if (tab() === 'prices') {
+          <div class="bar">
+            <div class="seg">
+              @for (l of langTabs; track l.id) {
+                <button type="button" [class.on]="lang() === l.id" (click)="lang.set(l.id)">{{ l.label }}</button>
+              }
+            </div>
+            <div class="bar-actions">
+              <a href="/prices" target="_blank" class="btn-ghost">ნახვა</a>
+              <button type="button" class="btn-gold" [disabled]="busy()" (click)="save(['prices'])">შენახვა</button>
+            </div>
+          </div>
+          <p class="hint">
+            სახელები იწერება არჩეულ ენაზე (ცარიელი = ნაჩვენები იქნება ქართული). ფასები ყველა ენისთვის ერთია.
+            ფასი ცარიელი = „შეთანხმებით“, 0 = „უფასო“.
+          </p>
+
+          <div class="editor price-ed" [attr.dir]="lang() === 'he' ? 'rtl' : null">
+            <label class="f cur">
+              <span>ვალუტა</span>
+              <input [(ngModel)]="d.prices.currency" placeholder="₾" maxlength="5" />
+            </label>
+
+            @for (c of d.prices.categories; track $index; let ci = $index, cfirst = $first, clast = $last) {
+              <section class="pcat">
+                <div class="pcat-head">
+                  <span class="pcat-ico"><svg viewBox="0 0 24 24"><path [attr.d]="icons[c.icon] || icons['tooth']" /></svg></span>
+                  <input class="pcat-name" [(ngModel)]="c.name[lang()]" [placeholder]="c.name.ka || 'კატეგორიის სახელი'" />
+                  <select [(ngModel)]="c.icon" title="ხატულა">
+                    @for (k of iconKeys; track k) {
+                      <option [value]="k">{{ k }}</option>
+                    }
+                  </select>
+                  <div class="row">
+                    <button type="button" class="icon-btn" [disabled]="cfirst" (click)="moveCategory(ci, -1)" title="ზემოთ">↑</button>
+                    <button type="button" class="icon-btn" [disabled]="clast" (click)="moveCategory(ci, 1)" title="ქვემოთ">↓</button>
+                    <button type="button" class="icon-btn danger" (click)="removeCategory(ci)" title="კატეგორიის წაშლა">✕</button>
+                  </div>
+                </div>
+
+                <div class="prow prow-head">
+                  <span>სერვისი</span><span>შენიშვნა</span><span>ფასი</span><span>მდე</span><span>„-დან“</span><span></span>
+                </div>
+                @for (i of c.items; track $index; let ii = $index, ifirst = $first, ilast = $last) {
+                  <div class="prow">
+                    <input [(ngModel)]="i.name[lang()]" [placeholder]="i.name.ka || 'სერვისის სახელი'" />
+                    <input [(ngModel)]="i.note[lang()]" [placeholder]="i.note.ka || '—'" />
+                    <input class="num" [ngModel]="i.price" (ngModelChange)="i.price = cleanNumber($event)" inputmode="decimal" placeholder="—" />
+                    <input class="num" [ngModel]="i.priceTo" (ngModelChange)="i.priceTo = cleanNumber($event)" inputmode="decimal" placeholder="—" />
+                    <label class="chk" title="ნაჩვენები იქნება როგორც „X-დან“"><input type="checkbox" [(ngModel)]="i.from" /></label>
+                    <div class="row">
+                      <button type="button" class="icon-btn" [disabled]="ifirst" (click)="moveItemIn(c, ii, -1)">↑</button>
+                      <button type="button" class="icon-btn" [disabled]="ilast" (click)="moveItemIn(c, ii, 1)">↓</button>
+                      <button type="button" class="icon-btn danger" (click)="removePriceItem(c, ii)">✕</button>
+                    </div>
+                  </div>
+                }
+                <button type="button" class="add" (click)="addItem(c)">+ სერვისის დამატება</button>
+              </section>
+            }
+            <button type="button" class="add big" (click)="addCategory()">+ ახალი კატეგორია</button>
+          </div>
+          <p class="hint">გვერდის სათაური, ტექსტი და Google-ის აღწერა იცვლება „ტექსტები → ფასების გვერდი“ განყოფილებაში.</p>
+        }
+
         <!-- ---------- CONTACTS ---------- -->
         @if (tab() === 'contacts') {
           <div class="bar">

@@ -3,7 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomePage } from './home/home';
 
 const routes: Routes = [
-  { path: '', component: HomePage, title: 'DenCity — სტომატოლოგიური კლინიკა' },
+  { path: '', component: HomePage },
+  { path: 'prices', loadComponent: () => import('./prices/prices').then((m) => m.PricesPage) },
   {
     path: 'admin',
     loadComponent: () => import('./admin/admin').then((m) => m.AdminPage),
@@ -13,7 +14,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

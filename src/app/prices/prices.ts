@@ -95,7 +95,7 @@ export class PricesPage {
       return;
     }
     const el = document.getElementById(`cat-${index}`);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 150, behavior: 'smooth' });
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
   }
 
   digits(v: string): string {

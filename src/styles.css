@@ -1972,3 +1972,106 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/* ================= INJECTABLE AESTHETICS ================= */
+.aes-wrap {
+  padding-top: 0;
+  background: var(--stone);
+}
+.aes {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding: 64px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgba(12, 11, 10, 0.6);
+}
+.aes-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(50% 60% at 0% 0%, rgba(217, 173, 85, 0.2), transparent 70%),
+    radial-gradient(40% 50% at 100% 100%, rgba(217, 173, 85, 0.12), transparent 70%);
+  pointer-events: none;
+}
+.aes-copy,
+.aes-list {
+  position: relative;
+}
+.aes .eyebrow {
+  color: var(--gold);
+}
+.aes h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  margin-bottom: 18px;
+  color: var(--gold-hi);
+}
+.aes-text {
+  margin: 0 0 30px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 300;
+  line-height: 1.8;
+}
+.aes-list {
+  padding: 30px 32px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(246, 226, 166, 0.14);
+}
+.aes-list h3 {
+  font-size: 1.05rem;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.aes-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.aes-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(246, 226, 166, 0.1);
+  font-size: 0.97rem;
+}
+.aes-list li:last-child {
+  border-bottom: 0;
+}
+.aes-num {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 226, 166, 0.35);
+  font-family: var(--latin);
+  font-size: 0.8rem;
+  color: var(--gold-hi);
+}
+@media (max-width: 900px) {
+  .aes {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 44px 32px;
+  }
+}
+@media (max-width: 600px) {
+  .aes {
+    padding: 34px 20px;
+    border-radius: 22px;
+  }
+  .aes-list {
+    padding: 20px 18px;
+  }
+  .aes .btn {
+    width: 100%;
+  }
+}

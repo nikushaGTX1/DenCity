@@ -127,6 +127,34 @@
     </div>
   </section>
 
+  <!-- ============ INJECTABLE AESTHETICS ============ -->
+  <section id="aesthetics" class="section aes-wrap">
+    <div class="wrap">
+      <div class="aes reveal">
+        <div class="aes-glow" aria-hidden="true"></div>
+        <div class="aes-copy">
+          <p class="eyebrow">{{ t().aesthetics.eyebrow }}</p>
+          <h2>{{ t().aesthetics.title }}</h2>
+          <p class="aes-text">{{ t().aesthetics.text }}</p>
+          @if (s().whatsapp) {
+            <a class="btn btn-gold" [href]="aestheticsHref()" target="_blank" rel="noopener">{{ t().aesthetics.cta }}</a>
+          }
+        </div>
+        <div class="aes-list">
+          <h3>{{ t().aesthetics.listTitle }}</h3>
+          <ul>
+            @for (item of t().aesthetics.list; track $index) {
+              <li>
+                <span class="aes-num">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CLINIC GALLERY ============ -->
   <section id="clinic" class="section dark">
     <div class="wrap">

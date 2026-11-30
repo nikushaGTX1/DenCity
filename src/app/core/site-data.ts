@@ -49,6 +49,17 @@ export interface Content {
   pricesPage: PricesText;
   /** "Results of our treatments" section on the home page. */
   results: { eyebrow: string; title: string; text: string; before: string; after: string };
+  /** "Injectable aesthetics" section on the home page. */
+  aesthetics: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    listTitle: string;
+    list: string[];
+    cta: string;
+    /** Ready WhatsApp message for the consultation button. */
+    message: string;
+  };
 }
 
 export interface Settings {
@@ -186,6 +197,23 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity — თანამედროვე სტომატოლოგიური კლინიკა თბილისში: თერაპია, იმპლანტაცია, ორთოდონტია, გათეთრება. ჩაეწერეთ WhatsApp-ით ან Viber-ით.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.ka,
+      aesthetics: {
+        eyebrow: 'Injectable Aesthetics',
+        title: 'ინექციური კოსმეტოლოგია',
+        text: 'ინექციური კოსმეტოლოგია აერთიანებს თანამედროვე ესთეტიკურ პროცედურებს, რომლებიც მიმართულია სახის ბუნებრივი სილამაზის შენარჩუნების, კანის ხარისხის გაუმჯობესებისა და ასაკობრივი ცვლილებების კორექციისკენ. თითოეული პროცედურა ინდივიდუალურად იგეგმება პაციენტის საჭიროებებისა და სახის ანატომიური თავისებურებების გათვალისწინებით.',
+        listTitle: 'ჩვენი მომსახურება',
+        list: [
+          'ბოტულინოთერაპია',
+          'ტუჩის კონტურირება და მოცულობის კორექცია',
+          'სახის კონტურული პლასტიკა',
+          'ჰიალურონის მჟავის ფილერები',
+          'ბიორევიტალიზაცია',
+          'მეზოთერაპია',
+          'კანის ხარისხისა და ელასტიკურობის გაუმჯობესება',
+        ],
+        cta: 'კონსულტაციაზე ჩაწერა',
+        message: 'გამარჯობა! მაინტერესებს ინექციური კოსმეტოლოგია.',
+      },
       results: {
         eyebrow: 'შედეგები',
         title: 'ჩვენ მიერ შესრულებული მკურნალობის შედეგები',
@@ -255,6 +283,23 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity is a modern dental clinic in Tbilisi: fillings, implants, orthodontics and whitening. Book via WhatsApp or Viber.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.en,
+      aesthetics: {
+        eyebrow: 'Injectable Aesthetics',
+        title: 'Injectable aesthetics',
+        text: 'Injectable aesthetics brings together modern cosmetic procedures aimed at preserving the face\'s natural beauty, improving skin quality and correcting age-related changes. Every procedure is planned individually, based on the patient\'s needs and facial anatomy.',
+        listTitle: 'Our services',
+        list: [
+          'Botulinum toxin treatment',
+          'Lip enhancement — contouring and volume',
+          'Facial contouring',
+          'Hyaluronic acid fillers',
+          'Biorevitalization',
+          'Mesotherapy',
+          'Skin quality and elasticity improvement',
+        ],
+        cta: 'Book a consultation',
+        message: 'Hello! I\'m interested in injectable aesthetics.',
+      },
       results: {
         eyebrow: 'Results',
         title: 'Results of our treatments',
@@ -328,6 +373,23 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity — современная стоматология в Тбилиси: лечение, имплантация, ортодонтия, отбеливание. Запись через WhatsApp или Viber.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.ru,
+      aesthetics: {
+        eyebrow: 'Injectable Aesthetics',
+        title: 'Инъекционная косметология',
+        text: 'Инъекционная косметология объединяет современные эстетические процедуры, направленные на сохранение естественной красоты лица, улучшение качества кожи и коррекцию возрастных изменений. Каждая процедура планируется индивидуально — с учётом потребностей пациента и анатомических особенностей лица.',
+        listTitle: 'Наши услуги',
+        list: [
+          'Ботулинотерапия',
+          'Контурная пластика и увеличение объёма губ',
+          'Контурная пластика лица',
+          'Филлеры на основе гиалуроновой кислоты',
+          'Биоревитализация',
+          'Мезотерапия',
+          'Улучшение качества и эластичности кожи',
+        ],
+        cta: 'Записаться на консультацию',
+        message: 'Здравствуйте! Меня интересует инъекционная косметология.',
+      },
       results: {
         eyebrow: 'Результаты',
         title: 'Результаты нашего лечения',
@@ -401,6 +463,23 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity — מרפאת שיניים מודרנית בטביליסי: טיפולי שיניים, השתלות, יישור שיניים והלבנה. קביעת תור בוואטסאפ או בוויבר.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.he,
+      aesthetics: {
+        eyebrow: 'Injectable Aesthetics',
+        title: 'אסתטיקה בהזרקות',
+        text: 'האסתטיקה בהזרקות כוללת טיפולים אסתטיים מתקדמים שמטרתם לשמור על היופי הטבעי של הפנים, לשפר את איכות העור ולטפל בשינויים הנובעים מגיל. כל טיפול מתוכנן באופן אישי, בהתאם לצרכי המטופל ולמבנה הפנים.',
+        listTitle: 'השירותים שלנו',
+        list: [
+          'טיפול בבוטוקס',
+          'עיצוב ועיבוי שפתיים',
+          'עיצוב קווי פנים',
+          'חומרי מילוי על בסיס חומצה היאלורונית',
+          'ביורביטליזציה',
+          'מזותרפיה',
+          'שיפור איכות העור וגמישותו',
+        ],
+        cta: 'לקביעת ייעוץ',
+        message: 'שלום! אני מתעניין/ת באסתטיקה בהזרקות.',
+      },
       results: {
         eyebrow: 'תוצאות',
         title: 'תוצאות הטיפולים שלנו',

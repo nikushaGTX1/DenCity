@@ -54,6 +54,9 @@ export class HomePage implements AfterViewInit, OnDestroy {
   readonly whatsappHref = computed(
     () => `https://wa.me/${this.digits(this.s().whatsapp)}?text=${encodeURIComponent(this.t().contact.message)}`,
   );
+  readonly aestheticsHref = computed(
+    () => `https://wa.me/${this.digits(this.s().whatsapp)}?text=${encodeURIComponent(this.t().aesthetics.message)}`,
+  );
   readonly viberHref = computed(() => `viber://chat?number=%2B${this.digits(this.s().viber)}`);
   readonly socials = computed(() =>
     (

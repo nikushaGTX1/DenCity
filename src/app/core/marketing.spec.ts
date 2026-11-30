@@ -51,3 +51,15 @@ describe('SeoService', () => {
     expect(ld.openingHoursSpecification[0].opens).toBe('11:00');
   });
 });
+
+describe('safeMapLink', () => {
+  it('accepts Google Maps hosts and rejects look-alikes', async () => {
+    const { safeMapLink } = await import('./site-data');
+    expect(safeMapLink('https://maps.app.goo.gl/XGoiPK3dQYH6ph5j7')).toBe('https://maps.app.goo.gl/XGoiPK3dQYH6ph5j7');
+    expect(safeMapLink('https://www.google.com/maps/place/x')).toBeTruthy();
+    expect(safeMapLink('https://google.evil.com/maps/x')).toBeNull();
+    expect(safeMapLink('https://maps.google.com.evil.io/')).toBeNull();
+    expect(safeMapLink('http://maps.app.goo.gl/x')).toBeNull();
+    expect(safeMapLink('javascript:alert(1)')).toBeNull();
+  });
+});

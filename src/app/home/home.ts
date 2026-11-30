@@ -16,7 +16,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SiteService } from '../core/site.service';
 import { SeoService } from '../core/seo.service';
 import { TrackingService } from '../core/tracking.service';
-import { ICONS, Lang } from '../core/site-data';
+import { ICONS, Lang, safeMapLink } from '../core/site-data';
 
 @Component({
   selector: 'app-home',
@@ -79,10 +79,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
   });
 
   /** Only https Google Maps links are opened from the address and map card. */
-  readonly mapLink = computed(() => {
-    const l = this.s().mapLink?.trim();
-    return l && /^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//.test(l) ? l : null;
-  });
+  readonly mapLink = computed(() => safeMapLink(this.s().mapLink));
 
   readonly scrolled = signal(false);
   readonly menuOpen = signal(false);

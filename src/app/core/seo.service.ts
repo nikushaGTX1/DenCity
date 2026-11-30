@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { environment } from '../../environments/environment';
-import { Lang, LANGS, SiteData } from './site-data';
+import { Lang, LANGS, SiteData, safeMapLink } from './site-data';
 
 const OG_LOCALE: Record<Lang, string> = { ka: 'ka_GE', en: 'en_US', ru: 'ru_RU', he: 'he_IL' };
 
@@ -82,7 +82,7 @@ export class SeoService {
           closes: data.settings.closes || '19:00',
         },
       ],
-      hasMap: data.settings.mapLink?.trim() || undefined,
+      hasMap: safeMapLink(data.settings.mapLink) ?? undefined,
       availableLanguage: LANGS,
       sameAs: sameAs.length ? sameAs : undefined,
     };

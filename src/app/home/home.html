@@ -265,7 +265,7 @@
             <div>
               <small>{{ t().contact.address }}</small>
               @if (mapLink(); as ml) {
-                <a class="addr" [href]="ml" target="_blank" rel="noopener">{{ t().contact.addressValue }}</a>
+                <a class="addr" [href]="ml" target="_blank" rel="noopener noreferrer">{{ t().contact.addressValue }}</a>
               } @else {
                 <span>{{ t().contact.addressValue }}</span>
               }
@@ -323,7 +323,7 @@
             <small>{{ t().contact.hoursValue }}</small>
           </div>
           @if (mapLink(); as ml) {
-            <a class="btn btn-gold btn-sm" [href]="ml" target="_blank" rel="noopener">
+            <a class="btn btn-gold btn-sm" [href]="ml" target="_blank" rel="noopener noreferrer">
               {{ t().contact.directions }}
               <svg viewBox="0 0 24 24" class="ico flip-rtl"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>

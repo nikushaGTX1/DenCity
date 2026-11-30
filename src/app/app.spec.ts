@@ -32,7 +32,7 @@ describe('HomePage', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('ახალი სათაური');
-    expect(el.querySelector('a.social[aria-label="instagram"]')).toBeTruthy();
+    expect(el.querySelector('a.social[href="https://instagram.com/dencity"]')).toBeTruthy();
   });
 });
 

@@ -238,8 +238,8 @@
             <span>{{ t().contact.follow }}</span>
             <div class="social-row">
               @for (x of socials(); track x.key) {
-                <a [href]="x.href" target="_blank" rel="noopener" [attr.aria-label]="x.key" class="social">
-                  <ng-container *ngTemplateOutlet="socialIcon; context: { $implicit: x.key }" />
+                <a [href]="x.href" target="_blank" rel="noopener" [attr.aria-label]="x.label" [title]="x.label" class="social">
+                  <ng-container *ngTemplateOutlet="socialIcon; context: { $implicit: x.icon }" />
                 </a>
               }
             </div>
@@ -276,8 +276,8 @@
       @if (socials().length) {
         <div class="social-row">
           @for (x of socials(); track x.key) {
-            <a [href]="x.href" target="_blank" rel="noopener" [attr.aria-label]="x.key" class="social">
-              <ng-container *ngTemplateOutlet="socialIcon; context: { $implicit: x.key }" />
+            <a [href]="x.href" target="_blank" rel="noopener" [attr.aria-label]="x.label" [title]="x.label" class="social">
+              <ng-container *ngTemplateOutlet="socialIcon; context: { $implicit: x.icon }" />
             </a>
           }
         </div>

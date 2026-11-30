@@ -49,8 +49,15 @@ export class HomePage implements AfterViewInit, OnDestroy {
   );
   readonly viberHref = computed(() => `viber://chat?number=%2B${this.digits(this.s().viber)}`);
   readonly socials = computed(() =>
-    (['instagram', 'facebook', 'tiktok'] as const)
-      .map((k) => ({ key: k, href: this.s()[k]?.trim() }))
+    (
+      [
+        { key: 'instagram', icon: 'instagram', label: 'Instagram — DenCity' },
+        { key: 'instagramDoctor', icon: 'instagram', label: 'Instagram — Dr. Nazi Shalamberidze' },
+        { key: 'facebook', icon: 'facebook', label: 'Facebook — DenCity' },
+        { key: 'tiktok', icon: 'tiktok', label: 'TikTok' },
+      ] as const
+    )
+      .map((x) => ({ ...x, href: this.s()[x.key]?.trim() }))
       .filter((x) => !!x.href && /^https:\/\//.test(x.href)),
   );
   /** Only Google Maps embed URLs are allowed into the iframe. */

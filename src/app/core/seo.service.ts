@@ -57,7 +57,7 @@ export class SeoService {
     const c = data.content[lang];
     const digits = (v: string) => (v ?? '').replace(/\D/g, '');
     const phone = digits(s.phone);
-    const sameAs = [s.instagram, s.facebook, s.tiktok].filter((x) => /^https:\/\//.test(x?.trim() ?? ''));
+    const sameAs = [s.instagram, s.instagramDoctor, s.facebook, s.tiktok].filter((x) => /^https:\/\//.test(x?.trim() ?? ''));
     const ld = {
       '@context': 'https://schema.org',
       '@type': 'Dentist',

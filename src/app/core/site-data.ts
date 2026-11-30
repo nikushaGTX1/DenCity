@@ -54,6 +54,8 @@ export interface Settings {
   whatsapp: string;
   viber: string;
   instagram: string;
+  /** The doctor's personal Instagram, shown next to the clinic's. */
+  instagramDoctor: string;
   facebook: string;
   tiktok: string;
   mapEmbed: string;
@@ -374,9 +376,10 @@ export const DEFAULTS: SiteData = {
     phone: '555 22 52 72',
     whatsapp: '995555225272',
     viber: '995555225272',
-    instagram: '',
-    facebook: '',
-    tiktok: '',
+    instagram: 'https://www.instagram.com/dencity_dental',
+    instagramDoctor: 'https://www.instagram.com/dr.shalamberidze.nazi',
+    facebook: 'https://www.facebook.com/share/1FvxZZ9AEG/',
+    tiktok: 'https://www.tiktok.com/@nazishalamberidze6',
     mapEmbed: '',
     streetAddress: '',
     opens: '11:00',

@@ -61,5 +61,9 @@ describe('safeMapLink', () => {
     expect(safeMapLink('https://maps.google.com.evil.io/')).toBeNull();
     expect(safeMapLink('http://maps.app.goo.gl/x')).toBeNull();
     expect(safeMapLink('javascript:alert(1)')).toBeNull();
+    expect(safeMapLink('https://www.google.com/url?q=https://evil.example')).toBeNull();
+    expect(safeMapLink('https://goo.gl/x')).toBeNull();
+    expect(safeMapLink('https://maps.app.goo.gl/a/b')).toBeNull();
+    expect(safeMapLink('https://maps.google.com/?q=DenCity')).toBeTruthy();
   });
 });

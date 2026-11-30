@@ -562,24 +562,24 @@ export function mergeDeep<T>(base: T, over: unknown): T {
   return (typeof over === typeof base ? over : base) as T;
 }
 
-const MAP_HOSTS = new Set([
-  'maps.app.goo.gl',
-  'goo.gl',
-  'google.com',
-  'www.google.com',
-  'maps.google.com',
-  'google.ge',
-  'www.google.ge',
-  'maps.google.ge',
-]);
+const MAP_HOSTS = new Set(['google.com', 'www.google.com', 'maps.google.com', 'google.ge', 'www.google.ge', 'maps.google.ge']);
 
-/** Returns the link only when it is https on a known Google Maps host; otherwise null. */
+/**
+ * Returns the link only when it is an https Google Maps link; otherwise null.
+ * Accepts maps.app.goo.gl short links, maps.google hosts and /maps paths on google hosts. Rejects
+ * other Google paths such as /url?q=… (an open redirect) and the generic goo.gl shortener.
+ */
 export function safeMapLink(value: string | undefined | null): string | null {
   const l = value?.trim();
   if (!l) return null;
   try {
     const u = new URL(l);
-    return u.protocol === 'https:' && MAP_HOSTS.has(u.hostname.toLowerCase()) ? u.toString() : null;
+    if (u.protocol !== 'https:') return null;
+    const host = u.hostname.toLowerCase();
+    if (host === 'maps.app.goo.gl') return /^\/[A-Za-z0-9_-]+$/.test(u.pathname) ? u.toString() : null;
+    if (!MAP_HOSTS.has(host)) return null;
+    if (host.startsWith('maps.')) return u.pathname === '/' || u.pathname.startsWith('/maps') ? u.toString() : null;
+    return u.pathname === '/maps' || u.pathname.startsWith('/maps/') ? u.toString() : null;
   } catch {
     return null;
   }

@@ -521,7 +521,19 @@ export const DEFAULTS: SiteData = {
     { src: 'images/doors.jpg', span: '' },
   ],
   prices: DEFAULT_PRICES,
-  results: [],
+  // TEMPORARY preview so the section can be seen; replace with real treatment photos.
+  results: [
+    {
+      before: 'images/cabinet-1.jpg',
+      after: 'images/cabinet-2.jpg',
+      title: {
+        ka: 'სატესტო ფოტო — შეიცვლება რეალური შედეგით',
+        en: 'Sample photo — will be replaced with a real result',
+        ru: 'Пример — будет заменён реальным результатом',
+        he: 'תמונה לדוגמה — תוחלף בתוצאה אמיתית',
+      },
+    },
+  ],
 };
 
 /**

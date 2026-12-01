@@ -8,7 +8,7 @@ import { SiteService } from '../core/site.service';
 import { SeoService } from '../core/seo.service';
 import { GalleryItem, ICONS, Lang, SiteData, Span } from '../core/site-data';
 import { Localized, PriceCategory, PriceItem } from '../core/prices-data';
-import { Doctor } from '../core/doctors-data';
+import { Doctor, photoStyle } from '../core/doctors-data';
 import { FieldEditor } from './field-editor';
 
 type ResultSlot = { result: number; side: 'before' | 'after' };
@@ -252,7 +252,50 @@ export class AdminPage {
   }
 
   setDoctorPhoto(i: number, src: string): void {
-    this.draft()!.doctors[i].photo = src;
+    const d = this.draft()!.doctors[i];
+    d.photo = src;
+    delete d.posX;
+    delete d.posY;
+    delete d.zoom;
+    this.touch();
+  }
+
+  readonly photoStyle = photoStyle;
+  private drag: { doc: Doctor; x: number; y: number; w: number; h: number; px: number; py: number } | null = null;
+
+  /** Drag the photo inside the preview; moving it right reveals more of its left side. */
+  startDrag(ev: PointerEvent, doc: Doctor): void {
+    if (!doc.photo) return;
+    const el = ev.currentTarget as HTMLElement;
+    el.setPointerCapture(ev.pointerId);
+    const r = el.getBoundingClientRect();
+    this.drag = { doc, x: ev.clientX, y: ev.clientY, w: r.width, h: r.height, px: doc.posX ?? 50, py: doc.posY ?? 18 };
+    ev.preventDefault();
+  }
+
+  moveDrag(ev: PointerEvent): void {
+    const g = this.drag;
+    if (!g) return;
+    const zoom = (g.doc.zoom ?? 100) / 100;
+    const clamp = (v: number) => Math.round(Math.min(100, Math.max(0, v)));
+    g.doc.posX = clamp(g.px - ((ev.clientX - g.x) / g.w) * 100 / zoom);
+    g.doc.posY = clamp(g.py - ((ev.clientY - g.y) / g.h) * 100 / zoom);
+    this.touch();
+  }
+
+  endDrag(): void {
+    this.drag = null;
+  }
+
+  setZoom(doc: Doctor, value: number): void {
+    doc.zoom = Math.min(250, Math.max(100, Math.round(value)));
+    this.touch();
+  }
+
+  resetPosition(doc: Doctor): void {
+    delete doc.posX;
+    delete doc.posY;
+    delete doc.zoom;
     this.touch();
   }
 

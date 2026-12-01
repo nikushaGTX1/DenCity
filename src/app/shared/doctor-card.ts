@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { LangService } from '../core/lang.service';
 import { SiteService } from '../core/site.service';
-import { Doctor } from '../core/doctors-data';
+import { Doctor, photoStyle } from '../core/doctors-data';
 
 /** Portrait card: photo (or gold monogram) fills the card; name and specialty sit on a dark fade. */
 @Component({
@@ -11,7 +11,7 @@ import { Doctor } from '../core/doctors-data';
     <article class="doc" [class.doc-nophoto]="!doctor().photo">
       <div class="doc-media">
         @if (doctor().photo) {
-          <img [src]="url(doctor().photo)" [alt]="name()" loading="lazy" />
+          <img [src]="url(doctor().photo)" [alt]="name()" loading="lazy" [style]="imgStyle()" />
         } @else {
           <div class="doc-ph" aria-hidden="true">
             <svg class="doc-ph-mark" viewBox="0 0 100 112" fill="none">
@@ -51,6 +51,7 @@ export class DoctorCard {
   /** Home preview: hide the bio. */
   readonly compact = input(false);
   readonly url = SiteService.url;
+  readonly imgStyle = computed(() => photoStyle(this.doctor()));
 
   private readonly text = computed(() => this.site.data().content[this.lang()].doctorsPage);
   private tr(v: Record<string, string> | undefined): string {

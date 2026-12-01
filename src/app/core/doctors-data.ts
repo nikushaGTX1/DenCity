@@ -11,6 +11,18 @@ export interface Doctor {
   /** Years of experience as typed; empty hides the badge. */
   years: string;
   instagram: string;
+  /** Photo framing set in the admin panel: focus point in % (0–100) and zoom in % (100–250). */
+  posX?: number;
+  posY?: number;
+  zoom?: number;
+}
+
+/** CSS for a doctor photo so the website card and the admin preview frame it the same way. */
+export function photoStyle(d: Pick<Doctor, 'posX' | 'posY' | 'zoom'>): Record<string, string> {
+  const x = d.posX ?? 50;
+  const y = d.posY ?? 18;
+  const z = (d.zoom ?? 100) / 100;
+  return { 'object-position': `${x}% ${y}%`, 'transform-origin': `${x}% ${y}%`, '--z': String(z) };
 }
 
 export interface DoctorsText {

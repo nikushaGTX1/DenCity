@@ -256,20 +256,38 @@
           </div>
           <p class="hint">
             სახელი, სპეციალობა და აღწერა იწერება არჩეულ ენაზე (ცარიელი = ნაჩვენები იქნება ქართული). ფოტო — სასურველია
-            ვერტიკალური (პორტრეტი). ფოტოს გარეშე ჩანს ინიციალები.
+            ვერტიკალური (პორტრეტი). ფოტო გადაათრიეთ, რომ სწორად მოთავსდეს ჩარჩოში, ზომა კი ჩამოსაწევით შეცვალეთ —
+            ასე გამოჩნდება საიტზეც. ფოტოს გარეშე ჩანს ინიციალები.
           </p>
 
           <div class="doc-ed" [attr.dir]="lang() === 'he' ? 'rtl' : null">
             @for (doc of d.doctors; track $index; let di = $index, dfirst = $first, dlast = $last) {
               <section class="doc-card">
                 <div class="doc-ed-photo">
-                  <div class="thumb portrait">
+                  <div
+                    class="pos-ed"
+                    [class.has-photo]="doc.photo"
+                    (pointerdown)="startDrag($event, doc)"
+                    (pointermove)="moveDrag($event)"
+                    (pointerup)="endDrag()"
+                    (pointercancel)="endDrag()"
+                  >
                     @if (doc.photo) {
-                      <img [src]="url(doc.photo)" alt="" />
+                      <img [src]="url(doc.photo)" alt="" draggable="false" [style]="photoStyle(doc)" />
+                      <span class="pos-fade"></span>
+                      <span class="pos-frame"></span>
+                      <span class="pos-hint">✥ გადაათრიეთ</span>
                     } @else {
                       <span class="empty-thumb">ფოტო არ არის</span>
                     }
                   </div>
+                  @if (doc.photo) {
+                    <label class="zoom">
+                      <span>ზომა</span>
+                      <input type="range" min="100" max="250" step="1" [value]="doc.zoom ?? 100" (input)="setZoom(doc, +$any($event.target).value)" />
+                      <button type="button" class="icon-btn" (click)="resetPosition(doc)" title="საწყისი პოზიცია">↺</button>
+                    </label>
+                  }
                   <div class="row">
                     <label class="btn-ghost sm">
                       ატვირთვა

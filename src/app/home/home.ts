@@ -11,6 +11,7 @@ import {
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BeforeAfter } from './before-after';
+import { DoctorCard } from '../shared/doctor-card';
 import { LangService } from '../core/lang.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SiteService } from '../core/site.service';
@@ -21,7 +22,7 @@ import { ICONS, Lang, safeMapLink } from '../core/site-data';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink, BeforeAfter],
+  imports: [NgTemplateOutlet, RouterLink, BeforeAfter, DoctorCard],
   templateUrl: './home.html',
 })
 export class HomePage implements AfterViewInit, OnDestroy {
@@ -43,6 +44,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
   readonly s = this.site.settings;
   readonly images = this.site.images;
   readonly gallery = this.site.gallery;
+  readonly doctorsPreview = computed(() => this.site.data().doctors.slice(0, 3));
   readonly results = computed(() => this.site.data().results.filter((r) => r.before || r.after));
 
   /** Title in the visitor's language, falling back to Georgian. */

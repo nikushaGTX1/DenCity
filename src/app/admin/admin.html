@@ -241,6 +241,82 @@
           <p class="hint">გვერდის სათაური, ტექსტი და Google-ის აღწერა იცვლება „ტექსტები → ფასების გვერდი“ განყოფილებაში.</p>
         }
 
+        <!-- ---------- DOCTORS ---------- -->
+        @if (tab() === 'doctors') {
+          <div class="bar">
+            <div class="seg">
+              @for (l of langTabs; track l.id) {
+                <button type="button" [class.on]="lang() === l.id" (click)="lang.set(l.id)">{{ l.label }}</button>
+              }
+            </div>
+            <div class="bar-actions">
+              <a href="/doctors" target="_blank" class="btn-ghost">ნახვა</a>
+              <button type="button" class="btn-gold" [disabled]="busy() || uploading() > 0" (click)="save(['doctors'])">შენახვა</button>
+            </div>
+          </div>
+          <p class="hint">
+            სახელი, სპეციალობა და აღწერა იწერება არჩეულ ენაზე (ცარიელი = ნაჩვენები იქნება ქართული). ფოტო — სასურველია
+            ვერტიკალური (პორტრეტი). ფოტოს გარეშე ჩანს ინიციალები.
+          </p>
+
+          <div class="doc-ed" [attr.dir]="lang() === 'he' ? 'rtl' : null">
+            @for (doc of d.doctors; track $index; let di = $index, dfirst = $first, dlast = $last) {
+              <section class="doc-card">
+                <div class="doc-ed-photo">
+                  <div class="thumb portrait">
+                    @if (doc.photo) {
+                      <img [src]="url(doc.photo)" alt="" />
+                    } @else {
+                      <span class="empty-thumb">ფოტო არ არის</span>
+                    }
+                  </div>
+                  <div class="row">
+                    <label class="btn-ghost sm">
+                      ატვირთვა
+                      <input type="file" accept="image/*" hidden (change)="onDoctorFile($event, di)" />
+                    </label>
+                    <button type="button" class="btn-ghost sm" (click)="picker.set({ doctor: di })">ბიბლიოთეკიდან</button>
+                    @if (doc.photo) {
+                      <button type="button" class="icon-btn danger" (click)="setDoctorPhoto(di, '')" title="ფოტოს მოხსნა">✕</button>
+                    }
+                  </div>
+                </div>
+                <div class="doc-ed-fields">
+                  <label class="f">
+                    <span>სახელი და გვარი</span>
+                    <input [(ngModel)]="doc.name[lang()]" [placeholder]="doc.name.ka || 'მაგ.: ნინო ბერიძე'" />
+                  </label>
+                  <label class="f">
+                    <span>სპეციალობა</span>
+                    <input [(ngModel)]="doc.role[lang()]" [placeholder]="doc.role.ka || 'მაგ.: ორთოპედი სტომატოლოგი'" />
+                  </label>
+                  <label class="f">
+                    <span>მოკლე აღწერა</span>
+                    <textarea rows="3" [(ngModel)]="doc.bio[lang()]" [placeholder]="doc.bio.ka || 'განათლება, გამოცდილება, მიმართულებები…'"></textarea>
+                  </label>
+                  <div class="row2">
+                    <label class="f">
+                      <span>გამოცდილება (წელი)</span>
+                      <input [ngModel]="doc.years" (ngModelChange)="doc.years = cleanNumber($event)" inputmode="numeric" placeholder="10" />
+                    </label>
+                    <label class="f">
+                      <span>Instagram ბმული</span>
+                      <input [(ngModel)]="doc.instagram" placeholder="https://instagram.com/..." />
+                    </label>
+                  </div>
+                  <div class="row res-actions">
+                    <button type="button" class="icon-btn" [disabled]="dfirst" (click)="moveDoctor(di, -1)" title="წინ">↑</button>
+                    <button type="button" class="icon-btn" [disabled]="dlast" (click)="moveDoctor(di, 1)" title="უკან">↓</button>
+                    <button type="button" class="icon-btn danger" (click)="removeDoctor(di)" title="წაშლა">✕</button>
+                  </div>
+                </div>
+              </section>
+            }
+            <button type="button" class="add big" (click)="addDoctor()">+ ახალი ექიმი</button>
+          </div>
+          <p class="hint">გვერდის სათაური და ტექსტები იცვლება „ტექსტები → ექიმების გვერდი“ განყოფილებაში.</p>
+        }
+
         <!-- ---------- RESULTS ---------- -->
         @if (tab() === 'results') {
           <div class="bar">

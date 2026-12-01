@@ -812,3 +812,38 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- doctors editor ---------- */
+.doc-ed {
+  display: grid;
+  gap: 16px;
+  max-width: 1000px;
+}
+.doc-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.doc-ed-photo {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.thumb.portrait {
+  aspect-ratio: 4 / 5;
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  .doc-card,
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+}

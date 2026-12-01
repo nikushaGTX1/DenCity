@@ -32,9 +32,9 @@
 
     <nav class="links" [class.open]="menuOpen()">
       <a href="#services" (click)="closeMenu()">{{ t().nav.services }}</a>
+      <a routerLink="/doctors" [queryParams]="langSvc.query()" (click)="closeMenu()">{{ t().nav.doctors }}</a>
       <a routerLink="/prices" [queryParams]="langSvc.query()" (click)="closeMenu()">{{ t().nav.prices }}</a>
       <a href="#clinic" (click)="closeMenu()">{{ t().nav.clinic }}</a>
-      <a href="#why" (click)="closeMenu()">{{ t().nav.why }}</a>
       <a href="#contact" (click)="closeMenu()">{{ t().nav.contact }}</a>
       <a [href]="phoneHref()" class="nav-phone">{{ s().phone }}</a>
     </nav>
@@ -238,6 +238,30 @@
       </ol>
     </div>
   </section>
+
+  <!-- ============ DOCTORS PREVIEW ============ -->
+  @if (doctorsPreview().length) {
+    <section id="doctors" class="section dark">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="eyebrow">{{ t().doctorsPage.eyebrow }}</p>
+          <h2>{{ t().doctorsPage.homeTitle }}</h2>
+          <p class="sub">{{ t().doctorsPage.homeText }}</p>
+        </header>
+        <div class="doc-grid reveal" [class.doc-one]="doctorsPreview().length === 1" [class.doc-two]="doctorsPreview().length === 2">
+          @for (doc of doctorsPreview(); track $index) {
+            <app-doctor-card [doctor]="doc" [compact]="true" />
+          }
+        </div>
+        <div class="svc-more reveal">
+          <a routerLink="/doctors" [queryParams]="langSvc.query()" class="btn btn-ghost">
+            {{ t().doctorsPage.viewAll }}
+            <svg viewBox="0 0 24 24" class="ico flip-rtl"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  }
 
   <!-- ============ CONTACT ============ -->
   <section id="contact" class="section contact">

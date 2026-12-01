@@ -8,10 +8,12 @@ import { SiteService } from '../core/site.service';
 import { SeoService } from '../core/seo.service';
 import { GalleryItem, ICONS, Lang, SiteData, Span } from '../core/site-data';
 import { Localized, PriceCategory, PriceItem } from '../core/prices-data';
+import { Doctor } from '../core/doctors-data';
 import { FieldEditor } from './field-editor';
 
 type ResultSlot = { result: number; side: 'before' | 'after' };
-type Tab = 'texts' | 'prices' | 'results' | 'photos' | 'contacts' | 'password';
+type DoctorSlot = { doctor: number };
+type Tab = 'texts' | 'prices' | 'doctors' | 'results' | 'photos' | 'contacts' | 'password';
 type Slot = 'hero' | 'storefront' | 'quote';
 
 interface Media {
@@ -39,6 +41,7 @@ export class AdminPage {
   readonly tabs: { id: Tab; label: string; icon: string }[] = [
     { id: 'texts', label: 'ტექსტები', icon: 'M4 6h16M4 12h16M4 18h10' },
     { id: 'prices', label: 'ფასები', icon: 'M20 12 12 20 4 12V4h8l8 8ZM8 8h.01' },
+    { id: 'doctors', label: 'ექიმები', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0M12 15v4M10 17h4' },
     { id: 'results', label: 'შედეგები', icon: 'M3 5h8v14H3zM13 5h8v14h-8zM7 9v6M17 9v6' },
     { id: 'photos', label: 'ფოტოები', icon: 'M4 5h16v14H4zM4 15l4-4 5 5 3-3 4 4M15 9h.01' },
     { id: 'contacts', label: 'კონტაქტი და სოც. ქსელები', icon: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2' },
@@ -64,7 +67,7 @@ export class AdminPage {
   readonly busy = signal(false);
   readonly uploading = signal(0);
   readonly toast = signal<{ ok: boolean; text: string } | null>(null);
-  readonly picker = signal<Slot | 'gallery' | ResultSlot | null>(null);
+  readonly picker = signal<Slot | 'gallery' | ResultSlot | DoctorSlot | null>(null);
   readonly menuOpen = signal(false);
 
   readonly content = computed(() => {
@@ -229,6 +232,42 @@ export class AdminPage {
     return (v ?? '').replace(/[^\d.]/g, '');
   }
 
+  // ---------- doctors ----------
+  addDoctor(): void {
+    const blank = (): Localized => ({ ka: '', en: '', ru: '', he: '' });
+    const doc: Doctor = { photo: '', name: blank(), role: blank(), bio: blank(), years: '', instagram: '' };
+    this.draft()!.doctors.push(doc);
+    this.touch();
+  }
+
+  removeDoctor(i: number): void {
+    const d = this.draft()!.doctors[i];
+    if (!confirm(`წავშალოთ ექიმი „${d.name.ka || '—'}“?`)) return;
+    this.draft()!.doctors.splice(i, 1);
+    this.touch();
+  }
+
+  moveDoctor(i: number, dir: number): void {
+    this.swap(this.draft()!.doctors, i, dir);
+  }
+
+  setDoctorPhoto(i: number, src: string): void {
+    this.draft()!.doctors[i].photo = src;
+    this.touch();
+  }
+
+  async onDoctorFile(ev: Event, i: number): Promise<void> {
+    const inputEl = ev.target as HTMLInputElement;
+    const file = inputEl.files?.[0];
+    inputEl.value = '';
+    if (!file) return;
+    const m = await this.upload(file);
+    if (m) {
+      this.setDoctorPhoto(i, m.url);
+      this.notify(true, 'ატვირთულია — არ დაგავიწყდეთ „შენახვა“');
+    }
+  }
+
   // ---------- results (before / after) ----------
   readonly sides = ['before', 'after'] as const;
 
@@ -323,7 +362,8 @@ export class AdminPage {
 
   pick(src: string): void {
     const p = this.picker();
-    if (p && typeof p === 'object') this.setResult(p.result, p.side, src);
+    if (p && typeof p === 'object' && 'doctor' in p) this.setDoctorPhoto(p.doctor, src);
+    else if (p && typeof p === 'object') this.setResult(p.result, p.side, src);
     else if (p === 'gallery') this.addToGallery(src);
     else if (p) this.setSlot(p, src);
     this.picker.set(null);
@@ -355,7 +395,7 @@ export class AdminPage {
     const d = this.draft();
     return new Set(
       d
-        ? [...d.gallery.map((g) => g.src), ...Object.values(d.images), ...d.results.flatMap((r) => [r.before, r.after])]
+        ? [...d.gallery.map((g) => g.src), ...Object.values(d.images), ...d.results.flatMap((r) => [r.before, r.after]), ...d.doctors.map((x) => x.photo)]
         : [],
     );
   });

@@ -1,4 +1,5 @@
 import { DEFAULT_PRICES, DEFAULT_PRICES_TEXT, Localized, PriceList, PricesText } from './prices-data';
+import { DEFAULT_DOCTORS, DEFAULT_DOCTORS_TEXT, Doctor, DoctorsText } from './doctors-data';
 
 export type Lang = 'ka' | 'en' | 'ru' | 'he';
 export const LANGS: Lang[] = ['ka', 'en', 'ru', 'he'];
@@ -12,7 +13,7 @@ export interface IconCard {
 }
 
 export interface Content {
-  nav: { services: string; prices: string; clinic: string; why: string; contact: string; book: string };
+  nav: { services: string; prices: string; doctors: string; clinic: string; why: string; contact: string; book: string };
   hero: {
     eyebrow: string;
     title1: string;
@@ -48,6 +49,8 @@ export interface Content {
   seo: { title: string; description: string };
   /** Texts of the /prices page. */
   pricesPage: PricesText;
+  /** Texts of the /doctors page and the home preview. */
+  doctorsPage: DoctorsText;
   /** "Results of our treatments" section on the home page. */
   results: { eyebrow: string; title: string; text: string; before: string; after: string };
   /** "Injectable aesthetics" section on the home page. */
@@ -101,6 +104,7 @@ export interface SiteData {
   prices: PriceList;
   /** Treatment result photos; the home page section is hidden while this is empty. */
   results: ResultCase[];
+  doctors: Doctor[];
 }
 
 export interface ResultCase {
@@ -136,7 +140,7 @@ const card = (icon: string, title: string, text: string): IconCard => ({ icon, t
 export const DEFAULTS: SiteData = {
   content: {
     ka: {
-      nav: { services: 'სერვისები', prices: 'ფასები', clinic: 'კლინიკა', why: 'რატომ ჩვენ', contact: 'კონტაქტი', book: 'ჩაწერა' },
+      nav: { services: 'სერვისები', prices: 'ფასები', doctors: 'ექიმები', clinic: 'კლინიკა', why: 'რატომ ჩვენ', contact: 'კონტაქტი', book: 'ჩაწერა' },
       hero: {
         eyebrow: 'სტომატოლოგიური კლინიკა',
         title1: 'თქვენი ღიმილი —',
@@ -201,6 +205,7 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity — თანამედროვე სტომატოლოგიური კლინიკა თბილისში: თერაპია, იმპლანტაცია, ორთოდონტია, გათეთრება. ჩაეწერეთ WhatsApp-ით ან Viber-ით.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.ka,
+      doctorsPage: DEFAULT_DOCTORS_TEXT.ka,
       aesthetics: {
         eyebrow: 'Injectable Aesthetics',
         title: 'ინექციური კოსმეტოლოგია',
@@ -227,7 +232,7 @@ export const DEFAULTS: SiteData = {
       },
     },
     en: {
-      nav: { services: 'Services', prices: 'Prices', clinic: 'Clinic', why: 'Why us', contact: 'Contact', book: 'Book' },
+      nav: { services: 'Services', prices: 'Prices', doctors: 'Doctors', clinic: 'Clinic', why: 'Why us', contact: 'Contact', book: 'Book' },
       hero: {
         eyebrow: 'Dental Clinic',
         title1: 'Your smile —',
@@ -288,6 +293,7 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity is a modern dental clinic in Tbilisi: fillings, implants, orthodontics and whitening. Book via WhatsApp or Viber.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.en,
+      doctorsPage: DEFAULT_DOCTORS_TEXT.en,
       aesthetics: {
         eyebrow: 'Injectable Aesthetics',
         title: 'Injectable aesthetics',
@@ -314,7 +320,7 @@ export const DEFAULTS: SiteData = {
       },
     },
     ru: {
-      nav: { services: 'Услуги', prices: 'Цены', clinic: 'Клиника', why: 'Почему мы', contact: 'Контакты', book: 'Записаться' },
+      nav: { services: 'Услуги', prices: 'Цены', doctors: 'Врачи', clinic: 'Клиника', why: 'Почему мы', contact: 'Контакты', book: 'Записаться' },
       hero: {
         eyebrow: 'Стоматологическая клиника',
         title1: 'Ваша улыбка —',
@@ -379,6 +385,7 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity — современная стоматология в Тбилиси: лечение, имплантация, ортодонтия, отбеливание. Запись через WhatsApp или Viber.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.ru,
+      doctorsPage: DEFAULT_DOCTORS_TEXT.ru,
       aesthetics: {
         eyebrow: 'Injectable Aesthetics',
         title: 'Инъекционная косметология',
@@ -405,7 +412,7 @@ export const DEFAULTS: SiteData = {
       },
     },
     he: {
-      nav: { services: 'שירותים', prices: 'מחירים', clinic: 'המרפאה', why: 'למה אנחנו', contact: 'צור קשר', book: 'קביעת תור' },
+      nav: { services: 'שירותים', prices: 'מחירים', doctors: 'רופאים', clinic: 'המרפאה', why: 'למה אנחנו', contact: 'צור קשר', book: 'קביעת תור' },
       hero: {
         eyebrow: 'מרפאת שיניים',
         title1: 'החיוך שלכם —',
@@ -470,6 +477,7 @@ export const DEFAULTS: SiteData = {
         description: 'DenCity — מרפאת שיניים מודרנית בטביליסי: טיפולי שיניים, השתלות, יישור שיניים והלבנה. קביעת תור בוואטסאפ או בוויבר.',
       },
       pricesPage: DEFAULT_PRICES_TEXT.he,
+      doctorsPage: DEFAULT_DOCTORS_TEXT.he,
       aesthetics: {
         eyebrow: 'Injectable Aesthetics',
         title: 'אסתטיקה בהזרקות',
@@ -529,6 +537,7 @@ export const DEFAULTS: SiteData = {
     { src: 'images/doors.jpg', span: '' },
   ],
   prices: DEFAULT_PRICES,
+  doctors: DEFAULT_DOCTORS,
   // TEMPORARY preview so the section can be seen; replace with real treatment photos.
   results: [
     {

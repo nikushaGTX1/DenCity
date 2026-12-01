@@ -5,7 +5,7 @@ import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const out = 'dist/DenCity/browser';
-const routes = ['admin', 'prices'];
+const routes = ['admin', 'prices', 'doctors'];
 
 for (const r of routes) {
   mkdirSync(join(out, r), { recursive: true });

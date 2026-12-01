@@ -3,6 +3,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { DEFAULTS, GalleryItem, ResultCase, SiteData, mergeDeep } from './site-data';
 import { PriceList } from './prices-data';
+import { Doctor } from './doctors-data';
 
 @Injectable({ providedIn: 'root' })
 export class SiteService {
@@ -34,6 +35,7 @@ export class SiteService {
               ? (remote.prices as PriceList)
               : DEFAULTS.prices,
             results: Array.isArray(remote.results) ? (remote.results as ResultCase[]) : DEFAULTS.results,
+            doctors: Array.isArray(remote.doctors) ? (remote.doctors as Doctor[]) : DEFAULTS.doctors,
           };
           this.data.set(merged);
           this.loaded.set(true);

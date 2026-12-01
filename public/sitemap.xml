@@ -64,4 +64,36 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/prices?lang=he"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/prices"/>
   </url>
+  <url>
+    <loc>https://dencity-mvgs.onrender.com/doctors</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/doctors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/doctors?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/doctors?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/doctors?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/doctors"/>
+  </url>
+  <url>
+    <loc>https://dencity-mvgs.onrender.com/doctors?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/doctors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/doctors?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/doctors?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/doctors?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/doctors"/>
+  </url>
+  <url>
+    <loc>https://dencity-mvgs.onrender.com/doctors?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/doctors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/doctors?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/doctors?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/doctors?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/doctors"/>
+  </url>
+  <url>
+    <loc>https://dencity-mvgs.onrender.com/doctors?lang=he</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/doctors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/doctors?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/doctors?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/doctors?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/doctors"/>
+  </url>
 </urlset>

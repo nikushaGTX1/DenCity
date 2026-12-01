@@ -21,10 +21,10 @@ export class SeoService {
     return `${environment.siteUrl}/${path}${lang === 'ka' ? '' : `?lang=${lang}`}`;
   }
 
-  update(lang: Lang, data: SiteData, page: 'home' | 'prices' = 'home'): void {
+  update(lang: Lang, data: SiteData, page: 'home' | 'prices' | 'doctors' = 'home'): void {
     const c = data.content[lang];
-    const seo = page === 'prices' ? c.pricesPage.seo : c.seo;
-    const url = SeoService.pageUrl(lang, page === 'prices' ? 'prices' : '');
+    const seo = page === 'prices' ? c.pricesPage.seo : page === 'doctors' ? c.doctorsPage.seo : c.seo;
+    const url = SeoService.pageUrl(lang, page === 'home' ? '' : page);
     this.title.setTitle(seo.title);
     this.meta.updateTag({ name: 'description', content: seo.description });
     this.meta.updateTag({ property: 'og:title', content: seo.title });

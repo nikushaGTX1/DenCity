@@ -1,5 +1,6 @@
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SubNav } from '../shared/sub-nav';
 import { LangService } from '../core/lang.service';
 import { SeoService } from '../core/seo.service';
 import { SiteService } from '../core/site.service';
@@ -10,7 +11,7 @@ import { Localized, PriceItem } from '../core/prices-data';
 @Component({
   selector: 'app-prices',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, SubNav],
   templateUrl: './prices.html',
 })
 export class PricesPage {
@@ -59,8 +60,7 @@ export class PricesPage {
     });
   }
 
-  setLang(l: Lang): void {
-    this.langSvc.set(l);
+  onLang(l: Lang): void {
     this.seo.update(l, this.site.data(), 'prices');
   }
 

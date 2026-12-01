@@ -847,3 +847,7 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+.yrs {
+  max-width: 180px;
+}

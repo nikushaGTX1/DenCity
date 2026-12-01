@@ -3,24 +3,36 @@ import { LangService } from '../core/lang.service';
 import { SiteService } from '../core/site.service';
 import { Doctor } from '../core/doctors-data';
 
+/** Portrait card: photo (or gold monogram) fills the card; name and specialty sit on a dark fade. */
 @Component({
   selector: 'app-doctor-card',
   standalone: true,
   template: `
-    <article class="doc">
-      <div class="doc-photo">
+    <article class="doc" [class.doc-nophoto]="!doctor().photo">
+      <div class="doc-media">
         @if (doctor().photo) {
           <img [src]="url(doctor().photo)" [alt]="name()" loading="lazy" />
         } @else {
           <div class="doc-ph" aria-hidden="true">
-            <span>{{ initials() }}</span>
+            <svg class="doc-ph-mark" viewBox="0 0 100 112" fill="none">
+              <g stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke-width="3" d="M27 104C20 80 8 54 9 33 10 15 23 8 36 10c10 2 16 10 24 12 8 2 15-1 20-6" />
+                <path stroke-width="3" d="M50 18c8-9 22-12 32-9 10 3 13 13 11 27-3 22-12 48-19 68" />
+                <path stroke-width="2.4" d="M77 26v11M71.5 31.5h11" />
+              </g>
+            </svg>
+            <span class="doc-mono">{{ initials() }}</span>
           </div>
         }
-        @if (yearsText(); as y) {
-          <span class="doc-years">{{ y }}</span>
-        }
       </div>
-      <div class="doc-body">
+      <span class="doc-frame" aria-hidden="true"></span>
+
+      @if (yearsText(); as y) {
+        <span class="doc-years">{{ y }}</span>
+      }
+
+      <div class="doc-info">
+        <span class="doc-line" aria-hidden="true"></span>
         <h3>{{ name() }}</h3>
         @if (role()) {
           <p class="doc-role">{{ role() }}</p>
@@ -28,20 +40,6 @@ import { Doctor } from '../core/doctors-data';
         @if (!compact() && bio()) {
           <p class="doc-bio">{{ bio() }}</p>
         }
-        <div class="doc-actions">
-          @if (bookHref(); as b) {
-            <a class="btn btn-gold btn-sm" [href]="b" target="_blank" rel="noopener">{{ text().book }}</a>
-          }
-          @if (instagram(); as ig) {
-            <a class="social doc-ig" data-net="instagram" [href]="ig" target="_blank" rel="noopener" [attr.aria-label]="'Instagram — ' + name()">
-              <svg viewBox="0 0 24 24" class="net-ico" aria-hidden="true">
-                <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" fill="none" stroke="currentColor" stroke-width="2" />
-                <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2" />
-                <circle cx="17.2" cy="6.8" r="1.25" fill="currentColor" />
-              </svg>
-            </a>
-          }
-        </div>
       </div>
     </article>
   `,
@@ -54,7 +52,7 @@ export class DoctorCard {
   readonly compact = input(false);
   readonly url = SiteService.url;
 
-  readonly text = computed(() => this.site.data().content[this.lang()].doctorsPage);
+  private readonly text = computed(() => this.site.data().content[this.lang()].doctorsPage);
   private tr(v: Record<string, string> | undefined): string {
     return v?.[this.lang()]?.trim() || v?.['ka']?.trim() || '';
   }
@@ -72,18 +70,5 @@ export class DoctorCard {
   readonly yearsText = computed(() => {
     const y = this.doctor().years?.trim();
     return y ? this.text().years.replace('{n}', y) : '';
-  });
-  readonly bookHref = computed(() => {
-    const n = (this.site.settings().whatsapp ?? '').replace(/\D/g, '');
-    return n ? `https://wa.me/${n}?text=${encodeURIComponent(this.text().bookMessage + this.name())}` : null;
-  });
-  readonly instagram = computed(() => {
-    const ig = this.doctor().instagram?.trim();
-    try {
-      const u = new URL(ig);
-      return u.protocol === 'https:' && ['instagram.com', 'www.instagram.com'].includes(u.hostname) ? u.toString() : null;
-    } catch {
-      return null;
-    }
   });
 }

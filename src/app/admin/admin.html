@@ -294,16 +294,10 @@
                     <span>მოკლე აღწერა</span>
                     <textarea rows="3" [(ngModel)]="doc.bio[lang()]" [placeholder]="doc.bio.ka || 'განათლება, გამოცდილება, მიმართულებები…'"></textarea>
                   </label>
-                  <div class="row2">
-                    <label class="f">
-                      <span>გამოცდილება (წელი)</span>
-                      <input [ngModel]="doc.years" (ngModelChange)="doc.years = cleanNumber($event)" inputmode="numeric" placeholder="10" />
-                    </label>
-                    <label class="f">
-                      <span>Instagram ბმული</span>
-                      <input [(ngModel)]="doc.instagram" placeholder="https://instagram.com/..." />
-                    </label>
-                  </div>
+                  <label class="f yrs">
+                    <span>გამოცდილება (წელი)</span>
+                    <input [ngModel]="doc.years" (ngModelChange)="doc.years = cleanNumber($event)" inputmode="numeric" placeholder="10" />
+                  </label>
                   <div class="row res-actions">
                     <button type="button" class="icon-btn" [disabled]="dfirst" (click)="moveDoctor(di, -1)" title="წინ">↑</button>
                     <button type="button" class="icon-btn" [disabled]="dlast" (click)="moveDoctor(di, 1)" title="უკან">↓</button>

@@ -2187,127 +2187,177 @@ h3 {
   padding: 60px 0 90px;
 }
 .doc-grid.doc-two {
-  grid-template-columns: repeat(2, minmax(0, 380px));
+  grid-template-columns: repeat(2, minmax(0, 360px));
   justify-content: center;
 }
 .doc-grid.doc-one {
-  grid-template-columns: minmax(0, 380px);
+  grid-template-columns: minmax(0, 360px);
   justify-content: center;
 }
 app-doctor-card {
   display: block;
 }
 .doc {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 22px;
-  background: #fff;
-  color: var(--text);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 24px 50px -34px rgba(30, 22, 10, 0.45);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-}
-@media (hover: hover) {
-  .doc:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 34px 60px -34px rgba(30, 22, 10, 0.55);
-  }
-}
-.doc-photo {
   position: relative;
-  aspect-ratio: 4 / 5;
-  background: var(--ink);
+  aspect-ratio: 3 / 4;
   overflow: hidden;
+  border-radius: 26px;
+  background: var(--ink);
+  color: #fff;
+  isolation: isolate;
+  box-shadow: 0 34px 70px -38px rgba(12, 11, 10, 0.75);
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.6s var(--ease);
 }
-.doc-photo:has(.doc-ph) {
-  aspect-ratio: 5 / 4;
+.doc-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
 }
-.doc-photo img {
+.doc-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 18%;
+  transition: transform 1.2s var(--ease);
 }
+/* dark fade so the name always reads, whatever the photo */
+.doc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(12, 11, 10, 0.96) 0%, rgba(12, 11, 10, 0.72) 30%, rgba(12, 11, 10, 0.05) 62%, transparent 100%);
+}
+/* thin gold frame inset from the edge */
+.doc-frame {
+  position: absolute;
+  inset: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(246, 226, 166, 0.28);
+  pointer-events: none;
+  transition: border-color 0.6s var(--ease), inset 0.6s var(--ease);
+}
+/* no photo: gold monogram with the logo as a watermark */
 .doc-ph {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  padding-bottom: 28%;
   background:
-    radial-gradient(60% 50% at 50% 35%, rgba(217, 173, 85, 0.22), transparent 70%),
-    var(--ink);
+    radial-gradient(70% 55% at 50% 30%, rgba(217, 173, 85, 0.22), transparent 70%),
+    radial-gradient(120% 80% at 50% 120%, rgba(217, 173, 85, 0.1), transparent 60%),
+    linear-gradient(160deg, #1b1916, #0c0b0a 60%);
 }
-.doc-ph span {
-  width: 120px;
-  height: 120px;
+.doc-ph-mark {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 78%;
+  translate: -50% 0;
+  opacity: 0.07;
+}
+.doc-mono {
+  position: relative;
+  width: 132px;
+  height: 132px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid rgba(246, 226, 166, 0.4);
   font-family: var(--serif);
-  font-size: 2.6rem;
+  font-size: 3.2rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
   background: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  box-shadow:
+    inset 0 0 0 1px rgba(246, 226, 166, 0.45),
+    0 0 0 10px rgba(246, 226, 166, 0.04),
+    0 0 0 11px rgba(246, 226, 166, 0.16);
 }
 .doc-years {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
-  padding: 6px 13px;
+  top: 26px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: var(--gold-grad);
-  color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 700;
+  background: rgba(12, 11, 10, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(246, 226, 166, 0.35);
+  color: var(--gold-hi);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
-[dir='rtl'] .doc-years {
-  left: auto;
-  right: 14px;
-}
-.doc-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.doc-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 34px 38px;
   text-align: center;
-  padding: 24px 24px 26px;
 }
-.doc-body h3 {
-  font-size: 1.3rem;
-  margin-bottom: 4px;
+.doc-line {
+  display: block;
+  width: 38px;
+  height: 2px;
+  margin: 0 auto 16px;
+  border-radius: 2px;
+  background: var(--gold-grad);
+  transition: width 0.6s var(--ease);
+}
+.doc-info h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: #fff;
 }
 .doc-role {
-  margin: 0;
-  color: var(--gold-lo);
+  margin: 8px 0 0;
+  color: var(--gold);
+  font-size: 0.8rem;
   font-weight: 600;
-  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 .doc-bio {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+  margin: 14px auto 0;
+  max-width: 320px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
   line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-.doc-actions {
-  margin-top: auto;
-  padding-top: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+@media (hover: hover) {
+  .doc:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 44px 80px -38px rgba(12, 11, 10, 0.85);
+  }
+  .doc:hover .doc-media img {
+    transform: scale(1.06);
+  }
+  .doc:hover .doc-frame {
+    border-color: rgba(246, 226, 166, 0.6);
+    inset: 16px;
+  }
+  .doc:hover .doc-line {
+    width: 70px;
+  }
 }
-.doc-ig {
-  width: 40px;
-  height: 40px;
-}
-.doc-ig .net-ico {
-  width: 19px;
-  height: 19px;
+/* on the dark home section the card needs its own edge */
+.dark .doc {
+  box-shadow:
+    0 0 0 1px rgba(246, 226, 166, 0.14),
+    0 34px 70px -38px rgba(0, 0, 0, 0.9);
 }
 @media (max-width: 1080px) {
   .doc-grid {

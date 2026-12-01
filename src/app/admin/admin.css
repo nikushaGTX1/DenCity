@@ -857,13 +857,13 @@ button:disabled {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 14px;
   background: #eee7dc;
   touch-action: none;
   user-select: none;
 }
 .pos-ed.has-photo {
-  background: #0c0b0a;
+  background: #ece4d6;
   cursor: grab;
 }
 .pos-ed.has-photo:active {

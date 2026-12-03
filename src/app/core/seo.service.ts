@@ -1,7 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
-import { environment } from '../../environments/environment';
 import { Lang, LANGS, SiteData, safeMapLink } from './site-data';
 
 const OG_LOCALE: Record<Lang, string> = { ka: 'ka_GE', en: 'en_US', ru: 'ru_RU', he: 'he_IL' };
@@ -17,8 +16,13 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly doc = inject(DOCUMENT);
 
+  /** The address the site is served from (Railway domain, custom domain, localhost…). */
+  static origin(): string {
+    return location.origin;
+  }
+
   static pageUrl(lang: Lang, path = ''): string {
-    return `${environment.siteUrl}/${path}${lang === 'ka' ? '' : `?lang=${lang}`}`;
+    return `${SeoService.origin()}/${path}${lang === 'ka' ? '' : `?lang=${lang}`}`;
   }
 
   update(lang: Lang, data: SiteData, page: 'home' | 'prices' | 'doctors' = 'home'): void {
@@ -64,9 +68,9 @@ export class SeoService {
       name: 'DenCity',
       alternateName: 'დენსითი',
       description: c.seo.description,
-      url: `${environment.siteUrl}/`,
-      logo: `${environment.siteUrl}/icon-512.png`,
-      image: [`${environment.siteUrl}/og-image.jpg`],
+      url: `${SeoService.origin()}/`,
+      logo: `${SeoService.origin()}/icon-512.png`,
+      image: [`${SeoService.origin()}/og-image.jpg`],
       telephone: phone ? `+995${phone.replace(/^995/, '')}` : undefined,
       address: {
         '@type': 'PostalAddress',

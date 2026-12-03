@@ -1,99 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://dencity-mvgs.onrender.com/</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/"/>
+    <loc>__SITE_URL__/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/"/>
+    <loc>__SITE_URL__/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/?lang=ru</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/"/>
+    <loc>__SITE_URL__/?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/?lang=he</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/"/>
+    <loc>__SITE_URL__/?lang=he</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/prices</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/prices"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/prices?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/prices?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/prices?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/prices"/>
+    <loc>__SITE_URL__/prices</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/prices"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/prices?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/prices?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/prices?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/prices"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/prices?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/prices"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/prices?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/prices?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/prices?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/prices"/>
+    <loc>__SITE_URL__/prices?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/prices"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/prices?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/prices?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/prices?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/prices"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/prices?lang=ru</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/prices"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/prices?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/prices?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/prices?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/prices"/>
+    <loc>__SITE_URL__/prices?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/prices"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/prices?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/prices?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/prices?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/prices"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/prices?lang=he</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/prices"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/prices?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/prices?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/prices?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/prices"/>
+    <loc>__SITE_URL__/prices?lang=he</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/prices"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/prices?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/prices?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/prices?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/prices"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/doctors</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/doctors"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/doctors?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/doctors?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/doctors?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/doctors"/>
+    <loc>__SITE_URL__/doctors</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/doctors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/doctors?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/doctors?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/doctors?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/doctors"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/doctors?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/doctors"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/doctors?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/doctors?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/doctors?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/doctors"/>
+    <loc>__SITE_URL__/doctors?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/doctors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/doctors?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/doctors?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/doctors?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/doctors"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/doctors?lang=ru</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/doctors"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/doctors?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/doctors?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/doctors?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/doctors"/>
+    <loc>__SITE_URL__/doctors?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/doctors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/doctors?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/doctors?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/doctors?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/doctors"/>
   </url>
   <url>
-    <loc>https://dencity-mvgs.onrender.com/doctors?lang=he</loc>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://dencity-mvgs.onrender.com/doctors"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dencity-mvgs.onrender.com/doctors?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://dencity-mvgs.onrender.com/doctors?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://dencity-mvgs.onrender.com/doctors?lang=he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://dencity-mvgs.onrender.com/doctors"/>
+    <loc>__SITE_URL__/doctors?lang=he</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="__SITE_URL__/doctors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/doctors?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/doctors?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="he" href="__SITE_URL__/doctors?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/doctors"/>
   </url>
 </urlset>

@@ -114,13 +114,20 @@
           <div class="slots">
             @for (s of slots; track s.id) {
               <div class="slot">
-                <div class="thumb"><img [src]="url(d.images[s.id])" [alt]="s.label" /></div>
+                <div class="thumb">
+                  @if (slotIsVideo(s.id)) {
+                    <video [src]="url(d.images[s.id])" muted autoplay loop playsinline preload="metadata"></video>
+                    <span class="vid-tag">▶ ვიდეო</span>
+                  } @else {
+                    <img [src]="url(d.images[s.id])" [alt]="s.label" />
+                  }
+                </div>
                 <b>{{ s.label }}</b>
                 <small>{{ s.hint }}</small>
                 <div class="row">
                   <label class="btn-ghost sm">
                     ატვირთვა
-                    <input type="file" accept="image/*" hidden (change)="onFiles($event, s.id)" />
+                    <input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" hidden (change)="onFiles($event, s.id)" />
                   </label>
                   <button type="button" class="btn-ghost sm" (click)="picker.set(s.id)">ბიბლიოთეკიდან</button>
                 </div>

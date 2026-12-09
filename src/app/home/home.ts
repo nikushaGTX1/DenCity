@@ -44,6 +44,15 @@ export class HomePage implements AfterViewInit, OnDestroy {
   readonly s = this.site.settings;
   readonly images = this.site.images;
   readonly gallery = this.site.gallery;
+  /** Slots whose photo failed to load; they are retried as video (older saves have no kind). */
+  readonly failedSlots = signal<Set<string>>(new Set());
+  slotIsVideo(slot: 'hero' | 'storefront' | 'quote'): boolean {
+    return this.images().kinds?.[slot] === 'video' || this.failedSlots().has(slot);
+  }
+  slotFailed(slot: string): void {
+    this.failedSlots.update((s) => new Set(s).add(slot));
+    setTimeout(() => this.observeReveals());
+  }
   readonly doctorsPreview = computed(() => this.site.data().doctors.slice(0, 3));
   readonly results = computed(() => this.site.data().results.filter((r) => r.before || r.after));
 
@@ -160,7 +169,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
    * scrolled away, so off-screen videos don't use the visitor's data or battery.
    */
   private observeVideos(): void {
-    const vids = (this.host.nativeElement as HTMLElement).querySelectorAll<HTMLVideoElement>('.g-item video');
+    const vids = (this.host.nativeElement as HTMLElement).querySelectorAll<HTMLVideoElement>('.g-item video, video.slot-video');
     if (!vids.length) return;
     const play = (v: HTMLVideoElement) => {
       v.muted = true; // required for autoplay in every browser

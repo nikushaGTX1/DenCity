@@ -120,6 +120,7 @@ export class AdminPage {
     const data = await this.site.load();
     this.draft.set(structuredClone(data));
     await this.loadMedia();
+    this.fixSlotKinds();
   }
 
   private async loadMedia(): Promise<void> {
@@ -361,8 +362,7 @@ export class AdminPage {
       if (!m) continue;
       if (target === 'gallery') this.addToGallery(m.url, isVideo(m));
       else if (target === 'library') continue;
-      else if (isVideo(m)) this.notify(false, 'ვიდეო მხოლოდ გალერეაში შეიძლება');
-      else this.setSlot(target, m.url);
+      else this.setSlot(target, m.url, isVideo(m));
     }
     if (files.length && target !== 'library') this.notify(true, 'ატვირთულია — არ დაგავიწყდეთ „შენახვა“');
   }
@@ -403,10 +403,36 @@ export class AdminPage {
     return new Promise((res) => canvas.toBlob((b) => res(b ?? file), 'image/jpeg', 0.85));
   }
 
-  setSlot(slot: Slot, src: string): void {
+  setSlot(slot: Slot, src: string, video = false): void {
     const d = this.draft()!;
-    d.images = { ...d.images, [slot]: src };
+    const kinds = { ...(d.images.kinds ?? {}) };
+    if (video) kinds[slot] = 'video';
+    else delete kinds[slot];
+    d.images = { ...d.images, [slot]: src, kinds };
     this.draft.set({ ...d });
+  }
+
+  /** A slot holds a video if it says so, or (older saves) if its file is a video in the library. */
+  slotIsVideo(slot: Slot): boolean {
+    const d = this.draft();
+    if (!d) return false;
+    if (d.images.kinds?.[slot] === 'video') return true;
+    return isVideo(this.media().find((m) => m.url === d.images[slot]));
+  }
+
+  /** Older saves have no kinds: fill them in from the library so the site plays the video. */
+  private fixSlotKinds(): void {
+    const d = this.draft();
+    if (!d) return;
+    const kinds = { ...(d.images.kinds ?? {}) };
+    let changed = false;
+    for (const s of ['hero', 'storefront', 'quote'] as Slot[]) {
+      if (kinds[s] !== 'video' && isVideo(this.media().find((m) => m.url === d.images[s]))) {
+        kinds[s] = 'video';
+        changed = true;
+      }
+    }
+    if (changed) this.draft.set({ ...d, images: { ...d.images, kinds } });
   }
 
   addToGallery(src: string, video = false): void {
@@ -417,8 +443,8 @@ export class AdminPage {
 
   pick(src: string, video = false): void {
     const p = this.picker();
-    if (video && p !== 'gallery') {
-      this.notify(false, 'ვიდეო მხოლოდ გალერეაში შეიძლება');
+    if (video && p !== 'gallery' && (typeof p === 'object' || p === null)) {
+      this.notify(false, 'ვიდეო შეიძლება გალერეაში და ძირითად ფოტოებში');
       return;
     }
     if (p === 'gallery') {
@@ -428,7 +454,7 @@ export class AdminPage {
     }
     if (p && typeof p === 'object' && 'doctor' in p) this.setDoctorPhoto(p.doctor, src);
     else if (p && typeof p === 'object') this.setResult(p.result, p.side, src);
-    else if (p) this.setSlot(p, src);
+    else if (p) this.setSlot(p, src, video);
     this.picker.set(null);
   }
 

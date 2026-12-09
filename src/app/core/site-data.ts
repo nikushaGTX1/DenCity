@@ -89,6 +89,8 @@ export interface SiteImages {
   hero: string;
   storefront: string;
   quote: string;
+  /** Which of the slots above hold a video instead of a photo. */
+  kinds?: Partial<Record<'hero' | 'storefront' | 'quote', 'video'>>;
 }
 
 export interface GalleryItem {

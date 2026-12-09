@@ -83,7 +83,11 @@
 
       <div class="hero-visual rise" style="--d: 0.3s">
         <div class="arch">
-          <img [src]="url(images().hero)" alt="DenCity reception" />
+          @if (slotIsVideo('hero')) {
+            <video class="slot-video" [src]="url(images().hero)" [muted]="true" autoplay muted loop playsinline preload="metadata"></video>
+          } @else {
+            <img [src]="url(images().hero)" alt="DenCity reception" (error)="slotFailed('hero')" />
+          }
         </div>
         <div class="arch-line"></div>
         <a class="float-card" [href]="phoneHref()">
@@ -211,7 +215,12 @@
 
   <!-- ============ QUOTE ============ -->
   <section class="quote">
-    <div class="quote-bg" [style.background-image]="'url(' + url(images().quote) + ')'"></div>
+    @if (slotIsVideo('quote')) {
+      <div class="quote-bg"><video class="slot-video" [src]="url(images().quote)" [muted]="true" autoplay muted loop playsinline preload="metadata"></video></div>
+    } @else {
+      <div class="quote-bg" [style.background-image]="'url(' + url(images().quote) + ')'"></div>
+      <img class="probe" [src]="url(images().quote)" alt="" aria-hidden="true" (error)="slotFailed('quote')" />
+    }
     <div class="wrap reveal">
       <ng-container *ngTemplateOutlet="mark" />
       <blockquote>“{{ t().quote }}”</blockquote>
@@ -277,7 +286,11 @@
         <p class="sub">{{ t().contact.text }}</p>
 
         <div class="storefront">
-          <img [src]="url(images().storefront)" alt="DenCity storefront" loading="lazy" />
+          @if (slotIsVideo('storefront')) {
+            <video class="slot-video" [src]="url(images().storefront)" [muted]="true" autoplay muted loop playsinline preload="metadata"></video>
+          } @else {
+            <img [src]="url(images().storefront)" alt="DenCity storefront" loading="lazy" (error)="slotFailed('storefront')" />
+          }
         </div>
 
         <ul class="info">

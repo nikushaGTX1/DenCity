@@ -5,48 +5,77 @@ import { DEFAULTS, GalleryItem, ResultCase, SiteData, mergeDeep } from './site-d
 import { PriceList } from './prices-data';
 import { Doctor } from './doctors-data';
 
+const CACHE_KEY = 'dencity_site_v1';
+
 @Injectable({ providedIn: 'root' })
 export class SiteService {
   private readonly http = inject(HttpClient);
 
-  /** Starts with bundled defaults so the page renders instantly, even while the API wakes up. */
-  readonly data = signal<SiteData>(DEFAULTS);
+  /**
+   * Starts with the content saved from the visitor's last visit (so the right photos and
+   * videos appear immediately), else bundled defaults; the API answer then replaces it.
+   */
+  readonly data = signal<SiteData>(SiteService.fromCache() ?? DEFAULTS);
   readonly loaded = signal(false);
 
   readonly settings = computed(() => this.data().settings);
   readonly images = computed(() => this.data().images);
   readonly gallery = computed(() => this.data().gallery);
 
+  private pending?: Promise<SiteData>;
+
+  /** One request per page view, shared by every component that asks. */
   load(): Promise<SiteData> {
-    return new Promise((resolve) => {
+    this.pending ??= new Promise((resolve) => {
       this.http.get<Partial<SiteData>>(`${environment.apiUrl}/api/site`).subscribe({
         next: (remote) => {
-          const merged: SiteData = {
-            content: {
-              ka: mergeDeep(DEFAULTS.content.ka, remote.content?.ka),
-              en: mergeDeep(DEFAULTS.content.en, remote.content?.en),
-              ru: mergeDeep(DEFAULTS.content.ru, remote.content?.ru),
-              he: mergeDeep(DEFAULTS.content.he, remote.content?.he),
-            },
-            settings: mergeDeep(DEFAULTS.settings, remote.settings),
-            images: mergeDeep(DEFAULTS.images, remote.images),
-            gallery: Array.isArray(remote.gallery) ? (remote.gallery as GalleryItem[]) : DEFAULTS.gallery,
-            prices: Array.isArray((remote.prices as PriceList | undefined)?.categories)
-              ? (remote.prices as PriceList)
-              : DEFAULTS.prices,
-            results: Array.isArray(remote.results) ? (remote.results as ResultCase[]) : DEFAULTS.results,
-            doctors: Array.isArray(remote.doctors) ? (remote.doctors as Doctor[]) : DEFAULTS.doctors,
-          };
+          const merged = SiteService.merge(remote);
           this.data.set(merged);
           this.loaded.set(true);
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(remote));
+          } catch {
+            /* storage full or disabled: caching is only a speed-up */
+          }
           resolve(merged);
         },
         error: () => {
           this.loaded.set(true);
+          this.pending = undefined;
           resolve(this.data());
         },
       });
     });
+    return this.pending;
+  }
+
+  /** Overlay saved data onto defaults so missing keys fall back instead of rendering blank. */
+  static merge(remote: Partial<SiteData>): SiteData {
+    return {
+      content: {
+        ka: mergeDeep(DEFAULTS.content.ka, remote.content?.ka),
+        en: mergeDeep(DEFAULTS.content.en, remote.content?.en),
+        ru: mergeDeep(DEFAULTS.content.ru, remote.content?.ru),
+        he: mergeDeep(DEFAULTS.content.he, remote.content?.he),
+      },
+      settings: mergeDeep(DEFAULTS.settings, remote.settings),
+      images: mergeDeep(DEFAULTS.images, remote.images),
+      gallery: Array.isArray(remote.gallery) ? (remote.gallery as GalleryItem[]) : DEFAULTS.gallery,
+      prices: Array.isArray((remote.prices as PriceList | undefined)?.categories)
+        ? (remote.prices as PriceList)
+        : DEFAULTS.prices,
+      results: Array.isArray(remote.results) ? (remote.results as ResultCase[]) : DEFAULTS.results,
+      doctors: Array.isArray(remote.doctors) ? (remote.doctors as Doctor[]) : DEFAULTS.doctors,
+    };
+  }
+
+  private static fromCache(): SiteData | null {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      return raw ? SiteService.merge(JSON.parse(raw) as Partial<SiteData>) : null;
+    } catch {
+      return null;
+    }
   }
 
   /** Uploaded media is stored as "/api/media/<id>"; bundled images as "images/x.jpg". */

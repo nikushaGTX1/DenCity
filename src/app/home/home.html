@@ -168,16 +168,8 @@
         @for (g of gallery(); track $index) {
           <button type="button" class="g-item reveal {{ g.span }}" [class.is-video]="g.kind === 'video'" (click)="openLightbox($index)">
             @if (g.kind === 'video') {
-              <video
-                [src]="url(g.src) + '#t=0.1'"
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                (mouseenter)="$any($event.target).play()"
-                (mouseleave)="$any($event.target).pause()"
-              ></video>
-              <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z" /></svg></span>
+              <video [src]="url(g.src)" [muted]="true" autoplay muted loop playsinline preload="metadata"></video>
+              <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg></span>
             } @else {
               <img [src]="url(g.src)" alt="DenCity clinic" loading="lazy" />
             }

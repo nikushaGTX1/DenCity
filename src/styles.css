@@ -2361,34 +2361,44 @@ app-doctor-card {
 .g-item.is-video:hover video {
   transform: scale(1.04);
 }
+/* small expand badge in the corner; the video itself plays in the tile */
 .g-play {
   position: absolute;
   z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: 62px;
-  height: 62px;
-  translate: -50% -50%;
+  right: 14px;
+  bottom: 14px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: rgba(12, 11, 10, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(246, 226, 166, 0.5);
-  transition: opacity 0.4s, transform 0.4s var(--ease);
+  border: 1px solid rgba(246, 226, 166, 0.45);
   pointer-events: none;
+  transition: transform 0.4s var(--ease), background 0.4s;
+}
+[dir='rtl'] .g-play {
+  right: auto;
+  left: 14px;
 }
 .g-play svg {
-  width: 26px;
-  height: 26px;
-  margin-left: 3px;
-  fill: var(--gold-hi);
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--gold-hi);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 @media (hover: hover) {
   .g-item.is-video:hover .g-play {
-    opacity: 0;
-    transform: scale(0.8);
+    transform: scale(1.1);
+    background: rgba(217, 173, 85, 0.85);
+  }
+  .g-item.is-video:hover .g-play svg {
+    stroke: var(--ink);
   }
 }
 .is-video .g-zoom {

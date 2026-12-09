@@ -149,11 +149,44 @@ export class HomePage implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    this.videoObserver?.disconnect();
     document.body.style.overflow = '';
+  }
+
+  private videoObserver?: IntersectionObserver;
+
+  /**
+   * Gallery videos play by themselves (muted, looping) while on screen and pause when
+   * scrolled away, so off-screen videos don't use the visitor's data or battery.
+   */
+  private observeVideos(): void {
+    const vids = (this.host.nativeElement as HTMLElement).querySelectorAll<HTMLVideoElement>('.g-item video');
+    if (!vids.length) return;
+    const play = (v: HTMLVideoElement) => {
+      v.muted = true; // required for autoplay in every browser
+      v.play().catch(() => {
+        /* autoplay refused (e.g. data saver): the tile stays on its first frame */
+      });
+    };
+    if (!('IntersectionObserver' in window)) {
+      vids.forEach(play);
+      return;
+    }
+    this.videoObserver ??= new IntersectionObserver(
+      (entries) =>
+        entries.forEach((en) => {
+          const v = en.target as HTMLVideoElement;
+          if (en.isIntersecting) play(v);
+          else v.pause();
+        }),
+      { threshold: 0.25 },
+    );
+    vids.forEach((v) => this.videoObserver!.observe(v));
   }
 
   /** Re-run after data loads: @for blocks may have rendered new .reveal elements. */
   private observeReveals(): void {
+    this.observeVideos();
     const els = (this.host.nativeElement as HTMLElement).querySelectorAll('.reveal:not(.in)');
     if (!('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('in'));

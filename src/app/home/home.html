@@ -166,8 +166,21 @@
 
       <div class="gallery">
         @for (g of gallery(); track $index) {
-          <button type="button" class="g-item reveal {{ g.span }}" (click)="openLightbox($index)">
-            <img [src]="url(g.src)" alt="DenCity clinic" loading="lazy" />
+          <button type="button" class="g-item reveal {{ g.span }}" [class.is-video]="g.kind === 'video'" (click)="openLightbox($index)">
+            @if (g.kind === 'video') {
+              <video
+                [src]="url(g.src) + '#t=0.1'"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                (mouseenter)="$any($event.target).play()"
+                (mouseleave)="$any($event.target).pause()"
+              ></video>
+              <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z" /></svg></span>
+            } @else {
+              <img [src]="url(g.src)" alt="DenCity clinic" loading="lazy" />
+            }
             <span class="g-zoom"><svg viewBox="0 0 24 24" class="ico"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM21 21l-5-5M11 8v6M8 11h6" /></svg></span>
           </button>
         }
@@ -432,7 +445,17 @@
   <div class="lb" (click)="closeLightbox()" role="dialog" aria-modal="true">
     <button class="lb-btn lb-close" type="button" (click)="closeLightbox()" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
     <button class="lb-btn lb-prev" type="button" (click)="step(-1, $event)" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></svg></button>
-    <img [src]="url(gallery()[lightbox()!].src)" alt="DenCity clinic" (click)="$event.stopPropagation()" />
+    @if (gallery()[lightbox()!].kind === 'video') {
+      <video
+        [src]="url(gallery()[lightbox()!].src)"
+        controls
+        autoplay
+        playsinline
+        (click)="$event.stopPropagation()"
+      ></video>
+    } @else {
+      <img [src]="url(gallery()[lightbox()!].src)" alt="DenCity clinic" (click)="$event.stopPropagation()" />
+    }
     <button class="lb-btn lb-next" type="button" (click)="step(1, $event)" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg></button>
     <span class="lb-count">{{ lightbox()! + 1 }} / {{ gallery().length }}</span>
   </div>

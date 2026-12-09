@@ -94,6 +94,8 @@ export interface SiteImages {
 export interface GalleryItem {
   src: string;
   span: Span;
+  /** Set for uploaded videos; photos leave it out. */
+  kind?: 'video';
 }
 
 export interface SiteData {

@@ -134,7 +134,14 @@
           <div class="gal">
             @for (g of d.gallery; track $index; let i = $index, first = $first, last = $last) {
               <div class="gal-item">
-                <div class="thumb"><img [src]="url(g.src)" alt="" loading="lazy" /></div>
+                <div class="thumb">
+                  @if (g.kind === 'video') {
+                    <video [src]="url(g.src)" muted playsinline preload="metadata"></video>
+                    <span class="vid-tag">▶ ვიდეო</span>
+                  } @else {
+                    <img [src]="url(g.src)" alt="" loading="lazy" />
+                  }
+                </div>
                 <select [ngModel]="g.span" (ngModelChange)="setSpan(g, $event)" title="ზომა">
                   @for (sp of spans; track sp.v) {
                     <option [value]="sp.v">{{ sp.label }}</option>
@@ -151,18 +158,23 @@
               <label>
                 <span>+</span>
                 ფოტოს ატვირთვა
-                <input type="file" accept="image/*" multiple hidden (change)="onFiles($event, 'gallery')" />
+                <input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden (change)="onFiles($event, 'gallery')" />
               </label>
               <button type="button" (click)="picker.set('gallery')">ბიბლიოთეკიდან</button>
             </div>
           </div>
           <p class="hint">ზომა: „მაღალი“ — 2 რიგი, „ფართო“ — 2 სვეტი, „დიდი“ — 2×2. ცარიელი ადგილები რომ არ დარჩეს, ზომები ისე შეარჩიეთ, რომ ბადე სრულად შეივსოს.</p>
 
-          <h3 class="sec">ატვირთული ფოტოები <span class="count">{{ media().length }}</span></h3>
+          <h3 class="sec">ატვირთული ფოტოები და ვიდეოები <span class="count">{{ media().length }}</span></h3>
           <div class="lib">
             @for (m of media(); track m.id) {
               <div class="lib-item" [class.used]="usedSrc().has(m.url)">
-                <img [src]="url(m.url)" alt="" loading="lazy" />
+                @if (isVideo(m)) {
+                  <video [src]="url(m.url)" muted playsinline preload="metadata"></video>
+                  <span class="vid-tag">▶</span>
+                } @else {
+                  <img [src]="url(m.url)" alt="" loading="lazy" />
+                }
                 @if (usedSrc().has(m.url)) {
                   <span class="tag">საიტზეა</span>
                 } @else {
@@ -496,8 +508,13 @@
         </div>
         <div class="lib pick">
           @for (m of library(); track m.url) {
-            <button type="button" class="lib-item" (click)="pick(m.url)">
-              <img [src]="url(m.url)" alt="" loading="lazy" />
+            <button type="button" class="lib-item" (click)="pick(m.url, isVideo(m))">
+              @if (isVideo(m)) {
+                <video [src]="url(m.url)" muted playsinline preload="metadata"></video>
+                <span class="vid-tag">▶</span>
+              } @else {
+                <img [src]="url(m.url)" alt="" loading="lazy" />
+              }
             </button>
           }
         </div>

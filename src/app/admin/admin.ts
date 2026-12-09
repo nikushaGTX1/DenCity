@@ -21,7 +21,11 @@ interface Media {
   url: string;
   fileName: string;
   size: number;
+  contentType?: string;
 }
+
+const MAX_VIDEO_MB = 50;
+const isVideo = (m: { contentType?: string } | null | undefined) => !!m?.contentType?.startsWith('video/');
 
 const API = environment.apiUrl;
 
@@ -37,6 +41,7 @@ export class AdminPage {
   private readonly site = inject(SiteService);
   readonly auth = inject(AuthService);
   readonly url = SiteService.url;
+  readonly isVideo = isVideo;
 
   readonly tabs: { id: Tab; label: string; icon: string }[] = [
     { id: 'texts', label: 'ტექსტები', icon: 'M4 6h16M4 12h16M4 18h10' },
@@ -354,18 +359,25 @@ export class AdminPage {
     for (const f of files) {
       const m = await this.upload(f);
       if (!m) continue;
-      if (target === 'gallery') this.addToGallery(m.url);
-      else if (target !== 'library') this.setSlot(target, m.url);
+      if (target === 'gallery') this.addToGallery(m.url, isVideo(m));
+      else if (target === 'library') continue;
+      else if (isVideo(m)) this.notify(false, 'ვიდეო მხოლოდ გალერეაში შეიძლება');
+      else this.setSlot(target, m.url);
     }
     if (files.length && target !== 'library') this.notify(true, 'ატვირთულია — არ დაგავიწყდეთ „შენახვა“');
   }
 
   private async upload(file: File): Promise<Media | null> {
+    const video = file.type.startsWith('video/');
+    if (video && file.size > MAX_VIDEO_MB * 1024 * 1024) {
+      this.notify(false, `ვიდეო ძალიან დიდია (მაქს. ${MAX_VIDEO_MB} MB) — შეამცირეთ ან დაჭერით`);
+      return null;
+    }
     this.uploading.update((n) => n + 1);
     try {
-      const blob = await this.shrink(file);
       const fd = new FormData();
-      fd.append('file', blob, file.name.replace(/\.\w+$/, '') + '.jpg');
+      if (video) fd.append('file', file, file.name);
+      else fd.append('file', await this.shrink(file), file.name.replace(/\.\w+$/, '') + '.jpg');
       const m = await firstValueFrom(this.http.post<Media>(`${API}/api/admin/media`, fd));
       this.media.update((list) => [m, ...list]);
       return m;
@@ -397,17 +409,25 @@ export class AdminPage {
     this.draft.set({ ...d });
   }
 
-  addToGallery(src: string): void {
+  addToGallery(src: string, video = false): void {
     const d = this.draft()!;
-    d.gallery = [...d.gallery, { src, span: '' }];
+    d.gallery = [...d.gallery, video ? { src, span: '', kind: 'video' } : { src, span: '' }];
     this.draft.set({ ...d });
   }
 
-  pick(src: string): void {
+  pick(src: string, video = false): void {
     const p = this.picker();
+    if (video && p !== 'gallery') {
+      this.notify(false, 'ვიდეო მხოლოდ გალერეაში შეიძლება');
+      return;
+    }
+    if (p === 'gallery') {
+      this.addToGallery(src, video);
+      this.picker.set(null);
+      return;
+    }
     if (p && typeof p === 'object' && 'doctor' in p) this.setDoctorPhoto(p.doctor, src);
     else if (p && typeof p === 'object') this.setResult(p.result, p.side, src);
-    else if (p === 'gallery') this.addToGallery(src);
     else if (p) this.setSlot(p, src);
     this.picker.set(null);
   }
@@ -448,7 +468,7 @@ export class AdminPage {
     const bundled = [
       'reception-wide', 'reception', 'waiting', 'cabinet-1', 'cabinet-2', 'cabinet-3',
       'hallway', 'corridor', 'doors', 'exterior',
-    ].map((n) => ({ id: n, url: `images/${n}.jpg`, fileName: n, size: 0, bundled: true }));
+    ].map((n) => ({ id: n, url: `images/${n}.jpg`, fileName: n, size: 0, bundled: true, contentType: 'image/jpeg' }));
     return [...this.media().map((m) => ({ ...m, bundled: false })), ...bundled];
   });
 

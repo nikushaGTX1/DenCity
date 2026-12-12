@@ -7,6 +7,20 @@ import { Doctor } from './doctors-data';
 
 const CACHE_KEY = 'dencity_site_v1';
 
+/** Captions of the old placeholder result; they were saved together with real photos. */
+const SAMPLE_CAPTIONS = new Set([
+  'სატესტო ფოტო — შეიცვლება რეალური შედეგით',
+  'Sample photo — will be replaced with a real result',
+  'Пример — будет заменён реальным результатом',
+  'תמונה לדוגמה — תוחלף בתוצאה אמיתית',
+]);
+
+function withoutSampleCaption(r: ResultCase): ResultCase {
+  const clean = (v: string | undefined) => (SAMPLE_CAPTIONS.has(v?.trim() ?? '') ? '' : (v ?? ''));
+  const t = r.title;
+  return { ...r, title: { ka: clean(t?.ka), en: clean(t?.en), ru: clean(t?.ru), he: clean(t?.he) } };
+}
+
 @Injectable({ providedIn: 'root' })
 export class SiteService {
   private readonly http = inject(HttpClient);
@@ -64,7 +78,7 @@ export class SiteService {
       prices: Array.isArray((remote.prices as PriceList | undefined)?.categories)
         ? (remote.prices as PriceList)
         : DEFAULTS.prices,
-      results: Array.isArray(remote.results) ? (remote.results as ResultCase[]) : DEFAULTS.results,
+      results: Array.isArray(remote.results) ? (remote.results as ResultCase[]).map(withoutSampleCaption) : DEFAULTS.results,
       doctors: Array.isArray(remote.doctors) ? (remote.doctors as Doctor[]) : DEFAULTS.doctors,
     };
   }
